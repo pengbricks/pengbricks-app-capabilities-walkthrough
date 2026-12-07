@@ -409,6 +409,21 @@ export const guides: readonly Guide[] = [
     ],
   },
   {
+    slug: 'ontology-templates',
+    title: 'Databricks Ontology examples and templates',
+    category: 'AI Guides',
+    difficulty: 2,
+    summary:
+      'Copy templates and worked examples for domains, governed tags, Pages, table comments and wikis, metric views, Genie Agent instructions, benchmarks, and certification, with reference diagrams for one domain.',
+    acceptanceCriteria:
+      'One domain is built from the templates: a published domain with owners and curators, a governed tag set, a certified Page that follows the template and links its metric view, commented tables, a metric view with agent metadata, a Genie Agent with short instructions and benchmarks, and a passed review checklist.',
+    evidence: [
+      'Domain and governed tags created from the templates, as code or in the UI',
+      'A Page and a metric view that follow the templates and link to each other',
+      'A benchmark set and the completed review checklist for each certified object',
+    ],
+  },
+  {
     slug: 'ontology-deep-dive',
     title: 'Ontologies deep dive: RDF, OWL, and the wider landscape',
     category: 'AI Guides',

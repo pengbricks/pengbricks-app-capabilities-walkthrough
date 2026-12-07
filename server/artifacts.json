@@ -10141,6 +10141,30 @@
           "url": "https://docs.databricks.com/aws/en/genie/benchmarks"
         }
       ]
+    },
+    "ontology-templates": {
+      "bundle": "docs/guides",
+      "onePager": "docs/guides/ontology-templates.md",
+      "code": [],
+      "jobs": [],
+      "docs": [
+        {
+          "label": "Pages",
+          "url": "https://docs.databricks.com/aws/en/uc-semantics/pages"
+        },
+        {
+          "label": "Domains and subdomains",
+          "url": "https://docs.databricks.com/aws/en/uc-semantics/domains"
+        },
+        {
+          "label": "Governed tags",
+          "url": "https://docs.databricks.com/aws/en/admin/governed-tags"
+        },
+        {
+          "label": "Agent metadata in metric views",
+          "url": "https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata"
+        }
+      ]
     }
   }
 }

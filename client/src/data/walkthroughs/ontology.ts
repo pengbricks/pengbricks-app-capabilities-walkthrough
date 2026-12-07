@@ -5,7 +5,7 @@ export const walkthrough: Walkthrough = {
   area: 'AI Guides',
   title: 'Databricks Ontology best practices',
   intro:
-    'Genie Ontology is the governed context layer that helps Genie One, Genie Code, and other agents understand how your organization talks about its data. This guide focuses on the operating model: combine modeled and learned knowledge, put each kind of meaning in the right object, certify the sources that matter, and test real questions before scaling. Use the separate Domains and Subdomains and Pages guides for detailed implementation patterns.',
+    'Genie Ontology is the governed context layer that helps Genie One, Genie Code, and other agents understand how your organization talks about its data. This guide focuses on the operating model: combine modeled and learned knowledge, put each kind of meaning in the right object, certify the sources that matter, and test real questions before scaling. Use the separate Domains and Subdomains and Pages guides for detailed implementation patterns, and the examples and templates guide for copyable templates, worked examples, and reference diagrams.',
   businessValue: {
     summary:
       'A governed ontology gives people and agents the same map of the business: where to look, what a term means, how a KPI is calculated, and which source the organization trusts.',
@@ -164,6 +164,339 @@ export const walkthrough: Walkthrough = {
       links: [
         { label: 'Genie Ontology', url: 'https://docs.databricks.com/aws/en/genie/genie-ontology' },
         { label: 'Unity Catalog semantics', url: 'https://docs.databricks.com/aws/en/uc-semantics' },
+      ],
+    },
+    {
+      id: 'platform',
+      heading: 'Where Unity Catalog semantics fits, and where each piece is stored',
+      prose:
+        'Unity Catalog semantics is the modeled half of Genie Ontology: metric views, domains, Pages, wikis, and certification. Genie Ontology adds learned snippets, external definitions, and curated Genie Agents, and Genie One, Genie Code, and other agents search the result. Each piece is stored in a different place, which matters for residency, encryption keys, and what to keep out of metadata.',
+      diagram: {
+        type: 'flow',
+        title: 'Genie Ontology platform architecture',
+        description:
+          'Unity Catalog semantics (metric views, domains, Pages, wikis, and certification) supplies modeled knowledge to Genie Ontology, which also takes learned snippets, Power BI definitions, and curated Genie Agents. Genie One, Genie Code, and agents connected through MCP use the ontology. Genie One conversations go to the control plane database, Genie Code history is stored with notebook content, the Genie Search index is a Databricks-managed copy in one geo, and table data stays in your storage.',
+        lanes: [
+          {
+            label: 'Unity Catalog semantics',
+            fromRow: 0,
+            toRow: 0,
+            detail: 'Modeled knowledge you define and govern: metric views, domains, Pages, wikis, and certification.',
+          },
+          {
+            label: 'Genie Ontology',
+            fromRow: 1,
+            toRow: 1,
+            detail:
+              'One context layer that combines modeled knowledge, learned snippets, external definitions, and curated Genie Agents.',
+          },
+          {
+            label: 'Genie experiences',
+            fromRow: 2,
+            toRow: 2,
+            detail:
+              'Genie One and Genie Code search the same ontology. Agents on other platforms use it through the Genie One MCP server.',
+          },
+          {
+            label: 'Where it is stored',
+            fromRow: 3,
+            toRow: 3,
+            detail: 'Conversations, chat history, search indexes, and the tables answers come from each live in a different place.',
+          },
+        ],
+        boundaries: [
+          {
+            label: 'Databricks control plane',
+            fromRow: 3,
+            toRow: 3,
+            fromCol: 1,
+            toCol: 1,
+            detail:
+              'Backend services Databricks runs in its own account, not your cloud account. Genie One conversations and Genie Agent responses are stored in its database, AES-256 encrypted.',
+          },
+        ],
+        nodes: [
+          {
+            id: 'mv',
+            label: 'Metric views',
+            sub: 'governed KPIs',
+            col: 0,
+            row: 0,
+            domain: 'governance',
+            icon: 'data-model',
+            detail:
+              'Unity Catalog securable objects that define KPIs, governed with standard privileges. The data they compute from stays in your tables.',
+          },
+          {
+            id: 'domains',
+            label: 'Domains',
+            sub: 'on governed tags',
+            col: 1,
+            row: 0,
+            domain: 'governance',
+            icon: 'list',
+            detail:
+              'Account-level areas built on governed tags. Domain metadata and tags are replicated globally, and tags are stored as plain text.',
+          },
+          {
+            id: 'pages',
+            label: 'Pages',
+            sub: 'business definitions',
+            col: 2,
+            row: 0,
+            domain: 'governance',
+            icon: 'list',
+            detail:
+              'Account-level definitions, encrypted at rest with Databricks-managed keys. No customer-managed keys, and Page data may be replicated globally.',
+          },
+          {
+            id: 'wikis',
+            label: 'Wikis (Beta)',
+            sub: 'one table’s context',
+            col: 3,
+            row: 0,
+            domain: 'governance',
+            icon: 'data-file',
+            detail: 'Metadata on a single table, not a securable of its own. The table’s privileges decide who reads or edits it.',
+          },
+          {
+            id: 'cert',
+            label: 'Certification',
+            sub: 'certified, deprecated',
+            col: 4,
+            row: 0,
+            domain: 'governance',
+            icon: 'checklist',
+            detail:
+              'The system.certification_status tag on tables, views, metric views, dashboards, Genie Agents, apps, notebooks, and Pages. It steers Genie toward trusted assets.',
+          },
+          {
+            id: 'external',
+            label: 'Power BI models',
+            sub: 'external knowledge',
+            col: 0,
+            row: 1,
+            domain: 'neutral',
+            icon: 'saas',
+            detail:
+              'External knowledge sources (Beta) pull measures and relationships through a Unity Catalog connection and turn them into snippets that every user in the account can see.',
+          },
+          {
+            id: 'learned',
+            label: 'Learned knowledge',
+            sub: 'snippets, authority score',
+            col: 1,
+            row: 1,
+            domain: 'neutral',
+            icon: 'data-search',
+            detail:
+              'Snippets from dashboards, queries, and agents, gated by Unity Catalog permissions. You fix one by fixing its source. Snippets do not support customer-managed keys.',
+          },
+          {
+            id: 'ontology',
+            label: 'Genie Ontology',
+            sub: 'one context layer',
+            col: 2,
+            row: 1,
+            kind: 'highlight',
+            domain: 'ai',
+            icon: 'network',
+            detail:
+              'Ranks modeled and learned context for each question. Modeled knowledge, certified assets, and curated agents generally win conflicts.',
+          },
+          {
+            id: 'agents',
+            label: 'Curated Genie Agents',
+            sub: 'authoritative sources',
+            col: 3,
+            row: 1,
+            kind: 'surface',
+            domain: 'apps',
+            icon: 'gear-maroon',
+            detail:
+              'Genie prioritizes curated Genie Agents as authoritative sources. Their definitions and responses are stored in the control plane database.',
+          },
+          {
+            id: 'one',
+            label: 'Genie One',
+            sub: 'memory, past chats',
+            col: 1,
+            row: 2,
+            kind: 'surface',
+            domain: 'apps',
+            icon: 'users',
+            detail:
+              'Uses the ontology plus each user’s saved memories and past conversations. Both are private to the user, and Genie cites them when it uses them.',
+          },
+          {
+            id: 'code',
+            label: 'Genie Code',
+            sub: 'same ontology',
+            col: 2,
+            row: 2,
+            kind: 'surface',
+            domain: 'apps',
+            icon: 'gear-navy',
+            detail: 'Searches the same ontology as Genie One while it writes code in notebooks and the SQL editor.',
+          },
+          {
+            id: 'mcp',
+            label: 'Other agents',
+            sub: 'Genie One MCP server',
+            col: 3,
+            row: 2,
+            kind: 'surface',
+            domain: 'apps',
+            icon: 'cloud-network',
+            detail: 'Agents built on other platforms reach the ontology through the Genie One MCP server, with the asker’s Unity Catalog permissions.',
+          },
+          {
+            id: 'search',
+            label: 'Genie Search index',
+            sub: 'managed copy, one geo',
+            col: 0,
+            row: 3,
+            kind: 'store',
+            domain: 'data',
+            icon: 'cloud-database',
+            detail:
+              'A copy of indexed Drive, Jira, or Confluence content and its permissions, in a dedicated catalog per account, stored in the one geo an admin picks.',
+          },
+          {
+            id: 'cp',
+            label: 'Control plane database',
+            sub: 'chats, AES-256',
+            col: 1,
+            row: 3,
+            kind: 'store',
+            domain: 'data',
+            icon: 'cloud-database',
+            detail:
+              'Stores Genie One chat conversations and Genie Agent responses. The docs do not list a separate storage location for Genie One memories.',
+          },
+          {
+            id: 'notebook',
+            label: 'Notebook content',
+            sub: 'Genie Code history',
+            col: 2,
+            row: 3,
+            kind: 'store',
+            domain: 'data',
+            icon: 'data-file',
+            detail: 'Genie Code chat history is stored in the same place as other notebook content.',
+          },
+          {
+            id: 'tables',
+            label: 'Your tables',
+            sub: 'stay in your storage',
+            col: 3,
+            row: 3,
+            kind: 'store',
+            domain: 'data',
+            icon: 'database',
+            detail:
+              'Table data stays in your storage. Genie runs read-only SQL against it on a SQL warehouse, with the permissions of the person asking.',
+          },
+        ],
+        edges: [
+          { from: 'pages', to: 'ontology', label: 'modeled knowledge' },
+          { from: 'external', to: 'learned', label: 'snippets' },
+          { from: 'learned', to: 'ontology' },
+          { from: 'agents', to: 'ontology' },
+          { from: 'ontology', to: 'one' },
+          { from: 'ontology', to: 'code' },
+          { from: 'ontology', to: 'mcp' },
+          { from: 'one', to: 'cp', label: 'chats' },
+          { from: 'code', to: 'notebook', label: 'history' },
+          { from: 'search', to: 'one', label: 'context' },
+          { from: 'mcp', to: 'tables', label: 'read-only SQL', dashed: true },
+        ],
+        legend: [
+          { kind: 'highlight', label: 'Genie Ontology' },
+          { kind: 'store', label: 'Where data is stored' },
+          { kind: 'dashed', label: 'Queries, from every experience' },
+        ],
+        caption:
+          'Every part of Unity Catalog semantics in the top row is modeled knowledge; one arrow stands for all five. Storage locations are as the Databricks documentation states them.',
+      },
+      table: {
+        caption: 'What is stored where',
+        columns: ['Item', 'Where it lives'],
+        rows: [
+          [
+            'Metric views',
+            'Unity Catalog securable objects governed with standard privileges. The data they compute from stays in your tables.',
+          ],
+          [
+            'Pages',
+            'Account-level, encrypted at rest with Databricks-managed keys, no customer-managed keys, and may be replicated globally. Page activity is logged in system.access.audit.',
+          ],
+          [
+            'Domains and governed tags',
+            'Account-level metadata, replicated globally. Tag keys and values are stored as plain text.',
+          ],
+          ['Wikis (Beta)', 'Metadata on their table, readable by anyone who can view the table’s metadata.'],
+          [
+            'Learned knowledge snippets',
+            'Gated by Unity Catalog permissions, with no customer-managed keys. Snippets from external sources are visible to every user in the account.',
+          ],
+          ['Genie One conversations', 'The Databricks control plane database, AES-256 encrypted.'],
+          [
+            'Genie One memories',
+            'Private to each user, saved only when the user asks or confirms, and cited when used. The docs do not state a storage location for them separately from conversations.',
+          ],
+          [
+            'Genie Agent definitions and responses',
+            'The control plane database. Query results expire after seven days, and entity matching values sit in workspace storage.',
+          ],
+          ['Genie Code chat history', 'Stored with other notebook content.'],
+          [
+            'Genie Search index',
+            'A Databricks-managed copy of indexed content and permissions, in one geo that an account admin selects. Source credentials sit in a Unity Catalog connection in a Databricks-managed account.',
+          ],
+          [
+            'Table data',
+            'Your managed or external storage, or default storage on serverless workspaces. Genie reads it with read-only SQL and the asker’s permissions.',
+          ],
+        ],
+      },
+      points: [
+        {
+          strong: 'Keep sensitive data out of semantic metadata.',
+          text: 'Pages, domain metadata, and tags may be replicated globally, and tags are plain text. Put no personal or regulated data in names, descriptions, synonyms, or Page bodies.',
+        },
+        {
+          strong: 'Check key and compliance needs early.',
+          text: 'Pages and ontology snippets do not support customer-managed keys. Pages are not available in AWS GovCloud, and compliance security profile workspaces support them only with HIPAA, PCI-DSS, C5, TISAX, or HITRUST.',
+        },
+        {
+          strong: 'Control what Genie learns with permissions.',
+          text: 'Snippets follow Unity Catalog permissions, so restrict access to stale or experimental assets to keep them out of answers. Snippets from external sources reach every user.',
+        },
+        {
+          strong: 'Memories are personal.',
+          text: 'Genie One saves a memory only when a user asks or confirms it, keeps it private, and cites it when used. Users update or delete a memory by asking Genie One.',
+        },
+        {
+          strong: 'Pick the Genie Search geo deliberately.',
+          text: 'All indexed sources share the one geo chosen for the first source. Workday directory data is served to every geo where the account has a workspace.',
+        },
+      ],
+      links: [
+        { label: 'Unity Catalog semantics', url: 'https://docs.databricks.com/aws/en/uc-semantics' },
+        { label: 'Genie Ontology', url: 'https://docs.databricks.com/aws/en/genie/genie-ontology' },
+        {
+          label: 'AI assistive features trust and safety',
+          url: 'https://docs.databricks.com/aws/en/databricks-ai/databricks-ai-trust',
+          note: 'Where Genie conversations are stored.',
+        },
+        { label: 'Personalize Genie One', url: 'https://docs.databricks.com/aws/en/genie-one/personalization' },
+        { label: 'Genie Search', url: 'https://docs.databricks.com/aws/en/genie/genie-ontology/search-index' },
+        {
+          label: 'Databricks architecture overview',
+          url: 'https://docs.databricks.com/aws/en/getting-started/high-level-architecture',
+          note: 'Control plane and compute plane.',
+        },
       ],
     },
     {
@@ -456,6 +789,7 @@ export const walkthrough: Walkthrough = {
     },
   ],
   related: [
+    { slug: 'ontology-templates', title: 'Databricks Ontology examples and templates' },
     { slug: 'ontology-deep-dive', title: 'Ontologies deep dive: RDF, OWL, and the wider landscape' },
     { slug: 'ontology-design', title: 'Ontology design best practices' },
     { slug: 'domains-subdomains', title: 'Databricks Domains and Subdomains' },
