@@ -5,7 +5,7 @@ export const walkthrough: Walkthrough = {
   area: 'Semantics & Ontology Guides',
   title: 'Databricks Ontology examples and templates',
   intro:
-    'Copyable templates, worked examples, and reference diagrams for each building block of Genie Ontology: the domain tree, governed tags, Pages, table comments and wikis, metric views, Genie Agent instructions, benchmarks, and certification. Every example uses one Sales domain, so you can see how the pieces connect. Replace the names and keep the structure.',
+    'Copyable templates, worked examples, and reference diagrams for each building block of Genie Ontology: the domain tree, governed tags, Pages, table comments and wikis, metric views, Genie Agent instructions, benchmarks, and certification. Every example uses one Students domain at a university, so you can see how the pieces connect. Replace the names and keep the structure.',
   businessValue: {
     summary:
       'Templates turn ontology guidance into objects teams can copy. Each new domain starts from a proven tag set, Page layout, metric view, and review checklist, so quality stays even as more teams curate.',
@@ -27,7 +27,7 @@ export const walkthrough: Walkthrough = {
   shortVersion: [
     {
       title: 'Build one domain end to end.',
-      body: 'Create the Sales domain, the Net revenue Page, and its metric view before you copy the pattern to the next domain.',
+      body: 'Create the Students domain, the Retention rate Page, and its metric view before you copy the pattern to the next domain.',
     },
     {
       title: 'Lead every Page with the definition.',
@@ -62,27 +62,27 @@ export const walkthrough: Walkthrough = {
       id: 'architecture',
       heading: 'Reference architecture: one domain, end to end',
       prose:
-        'A good ontology slice connects a business term to the data that computes it and the answer that cites it. In the Sales domain below, the Net revenue Page defines the term, the sales_metrics metric view computes it from documented tables, and a curated Genie Agent answers with the metric view. Genie Ontology reads all of it as modeled knowledge, next to the snippets it learns from usage.',
+        'A good ontology slice connects a business term to the data that computes it and the answer that cites it. In the Students domain below, the Retention rate Page defines the term, the retention_metrics metric view computes it from documented tables, and a curated Genie Agent answers with the metric view. Genie Ontology reads all of it as modeled knowledge, next to the snippets it learns from usage.',
       diagram: {
         type: 'flow',
-        title: 'Sales domain architecture',
+        title: 'Students domain architecture',
         description:
-          'Inside the Sales domain, the Net revenue Page links to the sales_metrics metric view, which reads the orders and customers tables and is used by the Sales analyst Genie Agent. Genie Ontology combines this modeled knowledge with learned knowledge and serves Genie One, Genie Code, and agents connected through MCP.',
+          'Inside the Students domain, the Retention rate Page links to the retention_metrics metric view, which reads the cohorts and students tables and is used by the Student success analyst Genie Agent. Genie Ontology combines this modeled knowledge with learned knowledge and serves Genie One, Genie Code, and agents connected through MCP.',
         boundaries: [
           {
-            label: 'Sales domain',
+            label: 'Students domain',
             fromRow: 0,
             toRow: 1,
             fromCol: 0,
             toCol: 2,
             detail:
-              'Assets tagged sales appear in the domain, and the Page belongs to it. Genie Ontology reads all of it as modeled knowledge, and certification marks the parts the organization vouches for.',
+              'Assets tagged students appear in the domain, and the Page belongs to it. Genie Ontology reads all of it as modeled knowledge, and certification marks the parts the institution vouches for.',
           },
         ],
         nodes: [
           {
             id: 'page',
-            label: 'Net revenue',
+            label: 'Retention rate',
             sub: 'Page, certified',
             col: 0,
             row: 0,
@@ -93,7 +93,7 @@ export const walkthrough: Walkthrough = {
           },
           {
             id: 'mv',
-            label: 'sales_metrics',
+            label: 'retention_metrics',
             sub: 'metric view, certified',
             mono: true,
             col: 1,
@@ -101,11 +101,11 @@ export const walkthrough: Walkthrough = {
             domain: 'governance',
             icon: 'data-model',
             detail:
-              'Computes Net Revenue, Active Customers, and Average Order Value once, with synonyms and formats, for dashboards, SQL, and Genie.',
+              'Computes cohort size, retained students, and the retention rate once, with synonyms and formats, for dashboards, SQL, and Genie.',
           },
           {
             id: 'agent',
-            label: 'Sales analyst',
+            label: 'Student success analyst',
             sub: 'Genie Agent, certified',
             col: 2,
             row: 0,
@@ -117,7 +117,7 @@ export const walkthrough: Walkthrough = {
           },
           {
             id: 'tables',
-            label: 'orders, customers',
+            label: 'cohorts, students',
             sub: 'comments, wikis, tags',
             mono: true,
             col: 1,
@@ -126,7 +126,7 @@ export const walkthrough: Walkthrough = {
             domain: 'data',
             icon: 'database',
             detail:
-              'Source tables with table and column comments, a wiki for the table people read directly, and sensitivity tags on columns.',
+              'Source tables with table and column comments, a wiki for the table people read directly, and sensitivity and FERPA tags on columns.',
           },
           {
             id: 'ontology',
@@ -214,12 +214,12 @@ export const walkthrough: Walkthrough = {
       id: 'domain-tree',
       heading: 'Domain tree example and domain template',
       prose:
-        'Domains sit on governed tags. A subdomain’s tag is its parent’s tag plus its own name, such as sales/retail, and a tree can go five levels deep. Keep it shallow, and add a subdomain only when it changes who curates it, who uses it, or how people browse.',
+        'Domains sit on governed tags. A subdomain’s tag is its parent’s tag plus its own name, such as students/enrollment, and a tree can go five levels deep. Keep it shallow, and add a subdomain only when it changes who curates it, who uses it, or how people browse.',
       diagram: {
         type: 'flow',
         title: 'Example domain tree',
         description:
-          'The Discover page holds four top-level domains: Customer, Sales, Finance, and the default General domain. Sales has two subdomains, Retail and Wholesale, and Finance has one, Tax.',
+          'The Discover page holds four top-level domains: Academics, Students, Finance, and the default General domain. Students has two subdomains, Enrollment and Retention, and Finance has one, Financial aid.',
         nodes: [
           {
             id: 'discover',
@@ -234,9 +234,9 @@ export const walkthrough: Walkthrough = {
               'People browse domains on the Discover page and filter search by domain. Domains apply to the whole account, not to one workspace.',
           },
           {
-            id: 'customer',
-            label: 'Customer',
-            sub: 'tag: customer',
+            id: 'academics',
+            label: 'Academics',
+            sub: 'tag: academics',
             col: 0,
             row: 1,
             domain: 'governance',
@@ -245,15 +245,15 @@ export const walkthrough: Walkthrough = {
               'A stable business area with no subdomains yet. Add one only when it changes ownership, audience, or navigation.',
           },
           {
-            id: 'sales',
-            label: 'Sales',
-            sub: 'tag: sales',
+            id: 'students',
+            label: 'Students',
+            sub: 'tag: students',
             col: 2,
             row: 1,
             domain: 'governance',
             icon: 'list',
             detail:
-              'Owned by sales operations. It splits into Retail and Wholesale because different teams curate them.',
+              'Owned by the student success office. It splits into Enrollment and Retention because different teams curate them.',
           },
           {
             id: 'finance',
@@ -263,7 +263,8 @@ export const walkthrough: Walkthrough = {
             row: 1,
             domain: 'governance',
             icon: 'list',
-            detail: 'Finance curators hold MANAGE DOMAIN on this branch. The Tax subdomain has its own business owner.',
+            detail:
+              'Finance curators hold MANAGE DOMAIN on this branch. The Financial aid subdomain has its own business owner.',
           },
           {
             id: 'general',
@@ -278,68 +279,68 @@ export const walkthrough: Walkthrough = {
               'The default domain Databricks creates, for content that applies across the organization. It cannot be renamed, deleted, or given subdomains.',
           },
           {
-            id: 'retail',
-            label: 'Retail',
-            sub: 'tag: sales/retail',
+            id: 'enrollment',
+            label: 'Enrollment',
+            sub: 'tag: students/enrollment',
             col: 1,
             row: 2,
             domain: 'data',
             icon: 'list',
             detail:
-              'Tagging an asset sales/retail does not also tag it sales, but the asset still appears on the Sales page, its direct parent.',
+              'Tagging an asset students/enrollment does not also tag it students, but the asset still appears on the Students page, its direct parent.',
           },
           {
-            id: 'wholesale',
-            label: 'Wholesale',
-            sub: 'tag: sales/wholesale',
+            id: 'retention',
+            label: 'Retention',
+            sub: 'tag: students/retention',
             col: 2,
             row: 2,
             domain: 'data',
             icon: 'list',
             detail:
-              'A second subdomain of Sales. Siblings cannot share a name, and a subdomain has exactly one parent.',
+              'A second subdomain of Students. Siblings cannot share a name, and a subdomain has exactly one parent.',
           },
           {
-            id: 'tax',
-            label: 'Tax',
-            sub: 'tag: finance/tax',
+            id: 'aid',
+            label: 'Financial aid',
+            sub: 'tag: finance/aid',
             col: 3,
             row: 2,
             domain: 'data',
             icon: 'list',
             detail:
-              'Assets in Tax appear on the Finance page. A deeper level would appear only on its direct parent, not on Finance.',
+              'Assets in Financial aid appear on the Finance page. A deeper level would appear only on its direct parent, not on Finance.',
           },
         ],
         edges: [
-          { from: 'discover', to: 'customer' },
-          { from: 'discover', to: 'sales' },
+          { from: 'discover', to: 'academics' },
+          { from: 'discover', to: 'students' },
           { from: 'discover', to: 'finance' },
           { from: 'discover', to: 'general' },
-          { from: 'sales', to: 'retail' },
-          { from: 'sales', to: 'wholesale' },
-          { from: 'finance', to: 'tax' },
+          { from: 'students', to: 'enrollment' },
+          { from: 'students', to: 'retention' },
+          { from: 'finance', to: 'aid' },
         ],
         caption:
           'Tag names are case sensitive. Display names can differ from tags, and renaming a domain changes only its display name.',
       },
       table: {
-        caption: 'Domain template, filled in for Sales',
+        caption: 'Domain template, filled in for Students',
         columns: ['Field', 'Example'],
         rows: [
-          ['Governed tag', 'sales. Create the tag with the domain; a top-level domain tag cannot contain a slash.'],
-          ['Display name', 'Sales'],
-          ['Subtitle', 'Orders, customers, and revenue for every channel'],
+          ['Governed tag', 'students. Create the tag with the domain; a top-level domain tag cannot contain a slash.'],
+          ['Display name', 'Students'],
+          ['Subtitle', 'Admissions, enrollment, retention, and completion'],
           [
             'Description',
             'What belongs here, what does not, where to start, and where to ask questions. No personal or sensitive information.',
           ],
-          ['Business owner', 'Head of sales operations'],
-          ['Technical owner', 'Sales data engineering lead'],
-          ['Curators', 'MANAGE DOMAIN for the sales curator group'],
+          ['Business owner', 'Associate provost for student success'],
+          ['Technical owner', 'Institutional research data lead'],
+          ['Curators', 'MANAGE DOMAIN for the student data curator group'],
           [
             'Page managers',
-            'MANAGE PAGES for the sales steward group, after revoking the default grant to All account users',
+            'MANAGE PAGES for the institutional research steward group, after revoking the default grant to All account users',
           ],
           ['Sections', 'Start here, Certified KPIs, and Dashboards, each published from Edit Sections'],
         ],
@@ -349,18 +350,18 @@ export const walkthrough: Walkthrough = {
           label: 'The same domain as code with Terraform',
           language: 'hcl',
           code: `# A key-only governed tag for the domain, then the domain itself
-resource "databricks_tag_policy" "sales" {
-  tag_key     = "sales"
-  description = "Places an asset in the Sales domain."
+resource "databricks_tag_policy" "students" {
+  tag_key     = "students"
+  description = "Places an asset in the Students domain."
 }
 
-resource "databricks_domain" "sales" {
-  tag_key     = databricks_tag_policy.sales.tag_key
-  subtitle    = "Orders, customers, and revenue for every channel"
-  description = "Curated sales data. Start with the Certified KPIs section."
+resource "databricks_domain" "students" {
+  tag_key     = databricks_tag_policy.students.tag_key
+  subtitle    = "Admissions, enrollment, retention, and completion"
+  description = "Curated student data. Start with the Certified KPIs section."
 
   icon = {
-    name  = "BASKET"
+    name  = "USERS_THREE"
     color = "#1B5E20"
   }
 }`,
@@ -490,8 +491,8 @@ resource "databricks_domain" "sales" {
         columns: ['Tag key', 'Values and use'],
         rows: [
           [
-            'Domain tags, such as sales and finance',
-            'Key only. Places an asset in a domain. Subdomain tags such as sales/retail are created with the subdomain.',
+            'Domain tags, such as students and finance',
+            'Key only. Places an asset in a domain. Subdomain tags such as students/enrollment are created with the subdomain.',
           ],
           [
             'system.certification_status',
@@ -502,6 +503,10 @@ resource "databricks_domain" "sales" {
             'System tags that Data Classification applies to sensitive columns, such as class.email_address.',
           ],
           ['data_sensitivity', 'public, internal, confidential, restricted. Drives ABAC row filters and column masks.'],
+          [
+            'ferpa',
+            'directory, protected. Marks FERPA directory information, which an institution may release unless a student opts out, apart from protected education records.',
+          ],
           ['data_layer', 'bronze, silver, gold. Tells readers which layer of the medallion they are using.'],
           ['refresh_cadence', 'hourly, daily, weekly, monthly. Sets expectations for how fresh a table is.'],
         ],
@@ -510,22 +515,23 @@ resource "databricks_domain" "sales" {
         {
           label: 'Apply the starter tags with SQL',
           language: 'sql',
-          code: `-- Put a whole schema in the Sales domain; its tables and views inherit the tag
-SET TAG ON SCHEMA main.sales \`sales\`;
+          code: `-- Put a whole schema in the Students domain; its tables and views inherit the tag
+SET TAG ON SCHEMA main.student_success \`students\`;
 
 -- Put one table in a subdomain
-SET TAG ON TABLE main.sales.store_orders \`sales/retail\`;
+SET TAG ON TABLE main.student_success.applications \`students/enrollment\`;
 
--- Classify a column for ABAC policies
-SET TAG ON COLUMN main.sales.customers.email \`data_sensitivity\` = \`confidential\`;
+-- Classify columns for ABAC policies and FERPA handling
+SET TAG ON COLUMN main.student_success.students.ssn \`data_sensitivity\` = \`restricted\`;
+SET TAG ON COLUMN main.student_success.students.email \`ferpa\` = \`directory\`;
 
 -- Set the layer and refresh cadence on a table
-SET TAG ON TABLE main.sales.orders \`data_layer\` = \`gold\`;
-SET TAG ON TABLE main.sales.orders \`refresh_cadence\` = \`hourly\`;
+SET TAG ON TABLE main.student_success.cohorts \`data_layer\` = \`gold\`;
+SET TAG ON TABLE main.student_success.cohorts \`refresh_cadence\` = \`daily\`;
 
 -- SET TAG fails when the key is already set, so remove it first to change a value
-UNSET TAG ON TABLE main.sales.daily_summary \`system.certification_status\`;
-SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`deprecated\`;`,
+UNSET TAG ON TABLE main.student_success.retention_summary_2019 \`system.certification_status\`;
+SET TAG ON TABLE main.student_success.retention_summary_2019 \`system.certification_status\` = \`deprecated\`;`,
           notes: [
             'Applying a governed tag requires APPLY TAG on the object and ASSIGN on the tag.',
             'The same assignments are available in Catalog Explorer and through Terraform.',
@@ -582,11 +588,11 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
         type: 'flow',
         title: 'Anatomy of a good Page',
         description:
-          'The Net revenue Page belongs to the Sales domain and draws on a revenue policy as its source. It links to the sales_metrics metric view, the sales performance dashboard, and the Gross revenue Page as related assets, and Genie One cites it in answers.',
+          'The Retention rate Page belongs to the Students domain and draws on the IPEDS definitions as its source. It links to the retention_metrics metric view, the student success dashboard, and the Persistence rate Page as related assets, and Genie One cites it in answers.',
         nodes: [
           {
             id: 'domain',
-            label: 'Sales domain',
+            label: 'Students domain',
             sub: 'inherits access',
             col: 1,
             row: 0,
@@ -597,7 +603,7 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
           },
           {
             id: 'source',
-            label: 'Revenue policy',
+            label: 'IPEDS definitions',
             sub: 'source',
             col: 0,
             row: 1,
@@ -608,7 +614,7 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
           },
           {
             id: 'page',
-            label: 'Net revenue',
+            label: 'Retention rate',
             sub: 'owner, synonyms, body',
             col: 1,
             row: 1,
@@ -620,7 +626,7 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
           },
           {
             id: 'mv',
-            label: 'sales_metrics',
+            label: 'retention_metrics',
             sub: 'related: metric view',
             mono: true,
             col: 2,
@@ -628,11 +634,11 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
             domain: 'governance',
             icon: 'data-model',
             detail:
-              'Holds the Net Revenue measure. The Page explains the term and the metric view computes it, so the body links here instead of copying SQL.',
+              'Holds the Retention Rate measure. The Page explains the term and the metric view computes it, so the body links here instead of copying SQL.',
           },
           {
             id: 'dashboard',
-            label: 'Sales performance',
+            label: 'Student success',
             sub: 'related: dashboard',
             col: 2,
             row: 1,
@@ -642,14 +648,14 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
           },
           {
             id: 'gross',
-            label: 'Gross revenue',
+            label: 'Persistence rate',
             sub: 'related: Page',
             col: 2,
             row: 2,
             domain: 'governance',
             icon: 'list',
             detail:
-              'A nearby term with its own Page. Linking it, and saying how the two differ, keeps people from treating them as synonyms.',
+              'A nearby term with its own Page. Persistence counts students enrolled at any institution, so linking it keeps people from treating the two as synonyms.',
           },
           {
             id: 'answer',
@@ -661,7 +667,7 @@ SET TAG ON TABLE main.sales.daily_summary \`system.certification_status\` = \`de
             domain: 'apps',
             icon: 'users',
             detail:
-              'When a question uses net revenue or turnover, Genie One answers with this definition and shows the Page as a citation.',
+              'When a question uses retention or freshman retention, Genie One answers with this definition and shows the Page as a citation.',
           },
         ],
         edges: [
@@ -718,20 +724,20 @@ Related assets: <metric views, tables, dashboards, Genie Agents, other Pages>`,
         columns: ['Kind of Page', 'What the body must cover'],
         rows: [
           [
-            'KPI, such as Net revenue',
-            'Definition, includes and excludes, time basis and currency, the linked measure, and nearby KPIs it is not.',
+            'KPI, such as Retention rate',
+            'Definition, includes and excludes, the cohort and time basis, the linked measure, and nearby KPIs it is not.',
           ],
           [
-            'Business entity, such as Customer',
+            'Business entity, such as Student',
             'What makes one instance, its identifier, lifecycle states, the system of record, and related entities.',
           ],
           [
-            'Status or code set, such as Order status',
+            'Status or code set, such as Enrollment status',
             'Each value with its meaning, the allowed transitions, and which values count in which KPIs.',
           ],
-          ['Acronym, such as AOV', 'The expansion, a link to the full term’s Page, and where the acronym is used.'],
+          ['Acronym, such as FTE', 'The expansion, a link to the full term’s Page, and where the acronym is used.'],
           [
-            'Policy or rule, such as Revenue recognition',
+            'Policy or rule, such as Satisfactory academic progress',
             'The rule, its effective date, who owns it, and the assets that enforce it.',
           ],
         ],
@@ -740,48 +746,49 @@ Related assets: <metric views, tables, dashboards, Genie Agents, other Pages>`,
     },
     {
       id: 'page-example',
-      heading: 'Worked example: the Net revenue Page',
+      heading: 'Worked example: the Retention rate Page',
       prose:
         'The template filled in for a KPI, followed by the differences between a weak Page and a strong one. A curator should be able to certify the strong version without asking a question.',
       examples: [
         {
-          label: 'Net revenue',
+          label: 'Retention rate',
           language: 'markdown',
-          code: `Name:        Net revenue
-Domain:      Sales
-Owner:       <sales finance lead>
-Synonyms:    net sales, turnover
-Description: The value of completed orders after discounts and returns, in US dollars.
+          code: `Name:        Retention rate
+Domain:      Students
+Owner:       <institutional research lead>
+Synonyms:    fall-to-fall retention, first-year retention, freshman retention
+Description: The share of a fall entering cohort that is enrolled again the next fall.
 
 ## Definition
-Net revenue is the value of completed orders after line discounts and processed
-returns, recognized on the date the order completes, in US dollars.
+The retention rate is the share of first-time, full-time, bachelor's degree-seeking
+students in a fall entering cohort who are enrolled again at the census date of the
+next fall.
 
 ## Includes
-- Orders with status COMPLETED
-- Line discounts and promotional credits, which reduce the amount
+- First-time, full-time, degree-seeking students counted at the fall census date
 
 ## Excludes
-- Cancelled orders and test orders
-- Taxes and shipping fees
+- Transfer, part-time, and non-degree students, which are reported separately
+- Allowable exclusions such as death, permanent disability, military service,
+  or an official church mission
 
 ## How it is calculated
-Use the Net Revenue measure in @sales_metrics. Do not recompute it from @orders.
+Use the Retention Rate measure in @retention_metrics. Do not recompute it from @cohorts.
 
 ## How the business uses it
-Monthly sales reporting, regional targets, and commission statements.
+Enrollment planning, IPEDS and accreditation reporting, and student success goals.
 
 ## Not the same as
-- Gross revenue: before discounts and returns.
-- Bookings: signed orders that have not completed yet.
+- Persistence rate: enrolled at any institution the next fall, including after a transfer.
+- Graduation rate: completed a credential within 150 percent of normal time.
 
 ## Examples
-- A $100 order with a $10 discount adds $90.
-- A $40 return processed in March lowers March net revenue by $40.
+- A fall 2025 cohort of 2,000 students with 1,640 enrolled in fall 2026 has a
+  retention rate of 82 percent.
 
-Sources:        Revenue recognition policy
-Related assets: @sales_metrics, Sales performance dashboard, Sales analyst Genie Agent,
-                Gross revenue Page, Bookings Page`,
+Sources:        IPEDS retention rate definition, institutional research reporting policy
+Related assets: @retention_metrics, Student success dashboard, Student success analyst
+                Genie Agent, Persistence rate Page, Graduation rate Page`,
         },
       ],
       table: {
@@ -789,17 +796,20 @@ Related assets: @sales_metrics, Sales performance dashboard, Sales analyst Genie
         columns: ['Weak Page', 'Strong Page'],
         rows: [
           [
-            'Description: Revenue.',
-            'Description: the value of completed orders after discounts and returns, in US dollars.',
+            'Description: Retention.',
+            'Description: the share of a fall entering cohort that is enrolled again the next fall.',
           ],
-          ['Owner: whoever created the draft', 'Owner: a named finance lead who resolves disputes'],
+          ['Owner: whoever created the draft', 'Owner: a named institutional research lead who resolves disputes'],
           [
-            'Synonyms: sales, income, bookings, GMV, turnover',
-            'Synonyms: net sales, turnover. Bookings and GMV get their own Pages.',
+            'Synonyms: retention, persistence, graduation rate, continuation',
+            'Synonyms: fall-to-fall retention, freshman retention. Persistence and graduation rate get their own Pages.',
           ],
-          ['Body: revenue is how much we sold', 'Body: definition, includes, excludes, examples, and nearby terms'],
-          ['Calculation: SQL pasted into the body', 'Calculation: an @ mention of the Net Revenue measure'],
-          ['No sources', 'The revenue policy as a source; the metric view, dashboard, and agent as related assets'],
+          ['Body: students who come back', 'Body: definition, includes, excludes, examples, and nearby terms'],
+          ['Calculation: SQL pasted into the body', 'Calculation: an @ mention of the Retention Rate measure'],
+          [
+            'No sources',
+            'The IPEDS definition and the reporting policy as sources; the metric view, dashboard, and agent as related assets',
+          ],
           [
             'Two published Pages for the same term',
             'One certified Page, with the older Page deprecated and pointing to it',
@@ -816,17 +826,17 @@ Related assets: @sales_metrics, Sales performance dashboard, Sales analyst Genie
         {
           label: 'Table and column comments',
           language: 'sql',
-          code: `COMMENT ON TABLE main.sales.orders IS
-  'One row per order line. Key: order_id and line_number. Loaded hourly from the order system. Use sales_metrics for KPIs. Rows with is_test = true are test orders.';
+          code: `COMMENT ON TABLE main.student_success.cohorts IS
+  'One row per student per fall entering cohort. Key: student_id and cohort_term. Refreshed nightly from the student information system after the census date. Use retention_metrics for KPIs.';
 
-ALTER TABLE main.sales.orders ALTER COLUMN region_code COMMENT
-  'Sales region of the order: NA = North America, EM = EMEA, AP = APAC.';
+ALTER TABLE main.student_success.cohorts ALTER COLUMN college_code COMMENT
+  'College of the first declared major: AS = Arts and Sciences, BU = Business, EN = Engineering.';
 
-ALTER TABLE main.sales.orders ALTER COLUMN net_amount COMMENT
-  'Line amount after discounts and processed returns, in USD. Null until the order completes.';
+ALTER TABLE main.student_success.cohorts ALTER COLUMN entry_type COMMENT
+  'FIRST_TIME, TRANSFER, or READMIT. Only FIRST_TIME counts in the retention cohort.';
 
-ALTER TABLE main.sales.orders ALTER COLUMN order_status COMMENT
-  'COMPLETED, CANCELLED, or RETURNED. Only COMPLETED counts in net revenue.';`,
+ALTER TABLE main.student_success.cohorts ALTER COLUMN enrolled_next_fall COMMENT
+  'True when the student is enrolled at the next fall census date. Null until that census.';`,
           notes: [
             'A table comment covers what one row is, the key, the source and refresh, intended use, and caveats.',
             'A column comment covers meaning, unit, valid values or code mappings, and what a null means.',
@@ -835,24 +845,24 @@ ALTER TABLE main.sales.orders ALTER COLUMN order_status COMMENT
         {
           label: 'Wiki template for one table (Beta)',
           language: 'markdown',
-          code: `Description: Order lines from the order system, one row per line, refreshed hourly.
+          code: `Description: Fall entering cohorts and their outcomes, one row per student, refreshed nightly.
 
 ## What this table is for
-Order-level analysis. For KPIs, use @sales_metrics.
+Retention and completion analysis. For KPIs, use @retention_metrics.
 
 ## Grain and keys
-One row per order line. Key: order_id, line_number.
+One row per student per fall cohort. Key: student_id, cohort_term.
 
 ## How to use it
-Filter is_test = false. Join customers on customer_id.
+Filter allowable_exclusion = false for IPEDS-style rates. Join students on student_id.
 
 ## Known caveats
-Returns arrive up to 30 days after the order.
+Outcomes for the newest cohort fill in after the next fall census.
 
 ## Related Pages
-Net revenue, Order status
+Retention rate, Entering cohort
 
-Sources: Net revenue Page, Order status Page`,
+Sources: Retention rate Page, IPEDS retention rate definition`,
           notes: ['A new wiki starts from the table comment. After that, the wiki and the comment are independent.'],
         },
       ],
@@ -893,68 +903,67 @@ Sources: Net revenue Page, Order status Page`,
         'The metric view holds the calculation behind each KPI Page. Agent metadata, which means comments, display names, formats, and synonyms, tells Genie and dashboards what each field and measure means. Synonyms and formats need YAML version 1.1 on Databricks Runtime 17.3 or above.',
       examples: [
         {
-          label: 'sales_metrics',
+          label: 'retention_metrics',
           language: 'yaml',
           code: `version: 1.1
 comment: >-
-  Sales KPIs over orders. Definitions live on the Net revenue, Active customer,
-  and Average order value Pages in the Sales domain.
-source: main.sales.orders
-filter: is_test = false
+  Student success KPIs for fall entering cohorts. Definitions live on the
+  Retention rate and Entering cohort Pages in the Students domain.
+source: main.student_success.cohorts
 
 joins:
-  - name: customer
-    source: main.sales.customers
-    'on': source.customer_id = customer.customer_id
+  - name: student
+    source: main.student_success.students
+    'on': source.student_id = student.student_id
     rely:
       at_most_one_match: true
 
 fields:
-  - name: order_month
-    expr: DATE_TRUNC('MONTH', source.order_date)
-    display_name: Order Month
-    synonyms: ['month', 'order period']
-  - name: customer_segment
+  - name: cohort_term
+    expr: source.cohort_term
+    display_name: Entering Cohort
+    synonyms: ['cohort', 'entering class', 'starting term']
+  - name: college
     expr: >-
-      CASE customer.segment_code WHEN 'E' THEN 'Enterprise'
-      WHEN 'M' THEN 'Mid-Market' WHEN 'S' THEN 'SMB' END
-    comment: Customer size tier, mapped from the segment code.
-    display_name: Customer Segment
-    synonyms: ['segment', 'tier', 'account type']
-  - name: region
+      CASE source.college_code WHEN 'AS' THEN 'Arts and Sciences'
+      WHEN 'BU' THEN 'Business' WHEN 'EN' THEN 'Engineering' END
+    comment: College of the student's first declared major.
+    display_name: College
+    synonyms: ['school', 'academic unit']
+  - name: residency
     expr: >-
-      CASE source.region_code WHEN 'NA' THEN 'North America'
-      WHEN 'EM' THEN 'EMEA' WHEN 'AP' THEN 'APAC' END
-    display_name: Region
-    synonyms: ['territory', 'geo']
+      CASE student.residency_code WHEN 'IS' THEN 'In-state'
+      WHEN 'OS' THEN 'Out-of-state' WHEN 'IN' THEN 'International' END
+    display_name: Residency
+    synonyms: ['tuition status', 'residency status']
 
 measures:
-  - name: net_revenue
-    expr: SUM(source.net_amount) FILTER (WHERE source.order_status = 'COMPLETED')
-    comment: Completed orders after discounts and returns, in USD. Defined on the Net revenue Page.
-    display_name: Net Revenue
-    synonyms: ['net sales', 'turnover']
+  - name: cohort_students
+    expr: >-
+      COUNT(DISTINCT source.student_id) FILTER (WHERE source.entry_type = 'FIRST_TIME'
+      AND source.enrollment_load = 'FT' AND source.degree_seeking AND NOT source.allowable_exclusion)
+    comment: First-time, full-time, degree-seeking students in the fall cohort, after allowable exclusions.
+    display_name: Cohort Students
+    synonyms: ['cohort size', 'entering students']
+  - name: retained_students
+    expr: >-
+      COUNT(DISTINCT source.student_id) FILTER (WHERE source.entry_type = 'FIRST_TIME'
+      AND source.enrollment_load = 'FT' AND source.degree_seeking AND NOT source.allowable_exclusion
+      AND source.enrolled_next_fall)
+    comment: Cohort students enrolled again at the next fall census date.
+    display_name: Retained Students
+  - name: retention_rate
+    expr: MEASURE(retained_students) / MEASURE(cohort_students)
+    comment: Retained students divided by cohort students. Defined on the Retention rate Page.
+    display_name: Retention Rate
+    synonyms: ['retention', 'fall-to-fall retention', 'freshman retention']
     format:
-      type: currency
-      currency_code: USD
+      type: percentage
       decimal_places:
         type: exact
-        places: 2
-  - name: completed_orders
-    expr: COUNT(DISTINCT source.order_id) FILTER (WHERE source.order_status = 'COMPLETED')
-    display_name: Completed Orders
-  - name: active_customers
-    expr: COUNT(DISTINCT source.customer_id) FILTER (WHERE source.order_status = 'COMPLETED')
-    comment: Distinct customers with at least one completed order in the period.
-    display_name: Active Customers
-    synonyms: ['active accounts', 'buying customers']
-  - name: average_order_value
-    expr: MEASURE(net_revenue) / MEASURE(completed_orders)
-    comment: Net revenue per completed order, computed after both are summed for the group.
-    display_name: Average Order Value
-    synonyms: ['AOV', 'average order size']`,
+        places: 1`,
           notes: [
-            'Create it with CREATE VIEW main.sales.sales_metrics WITH METRICS LANGUAGE YAML AS $$ ... $$.',
+            'Create it with CREATE VIEW main.student_success.retention_metrics WITH METRICS LANGUAGE YAML AS $$ ... $$.',
             'CREATE OR REPLACE VIEW drops the view’s tags, including certification. ALTER VIEW ... AS $$ ... $$ changes the definition and keeps them.',
           ],
         },
@@ -962,19 +971,19 @@ measures:
       points: [
         {
           strong: 'Name measures the way the business says them.',
-          text: 'Keep a stable snake_case name and put the Page’s term in display_name, so Net Revenue in a chart matches Net revenue on the Page.',
+          text: 'Keep a stable snake_case name and put the Page’s term in display_name, so Retention Rate in a chart matches Retention rate on the Page.',
         },
         {
           strong: 'Put the business rule in the measure.',
-          text: 'The FILTER clause excludes cancelled orders for every consumer, instead of relying on each query to remember it.',
+          text: 'The FILTER clause keeps only first-time, full-time, degree-seeking students for every consumer, instead of relying on each query to remember it.',
         },
         {
           strong: 'Map codes in fields.',
-          text: 'A CASE expression turns E, M, and S into names once, so answers never show codes.',
+          text: 'A CASE expression turns AS, BU, and EN into college names once, so answers never show codes.',
         },
         {
           strong: 'Use real synonyms only.',
-          text: 'Each field or measure takes up to 10. Take them from real questions; a synonym that names a different concept, such as bookings, makes answers wrong.',
+          text: 'Each field or measure takes up to 10. Take them from real questions; a synonym that names a different concept, such as persistence, makes answers wrong.',
         },
       ],
       links: [
@@ -993,21 +1002,24 @@ measures:
         'A curated agent should lean on the metric view and example SQL and keep its text instructions short. Benchmarks are the competency questions for the domain. Each one is a question in business words plus the SQL that returns the right answer.',
       examples: [
         {
-          label: 'Text instructions for the Sales analyst agent',
+          label: 'Text instructions for the Student success analyst agent',
           language: 'text',
-          code: `Use the sales_metrics metric view for revenue, customers, and order value.
-Answer in the business names it returns, never in codes.
+          code: `Use the retention_metrics metric view for cohort size, retained students, and
+retention rate. Answer in the names it returns, never in codes.
 
-When a user asks about revenue without a time range, ask: "Which period
-should I use, for example last quarter or year to date?"
+When a user asks about retention without naming a cohort, ask: "Which entering
+cohort should I use, for example fall 2025?"
 
-When a user asks for revenue that includes cancelled or returned orders,
-explain that net revenue excludes them, as defined on the Net revenue Page,
-and offer gross revenue instead.
+When a user asks for retention that includes part-time or transfer students,
+explain that the retention rate covers first-time, full-time students only, as
+defined on the Retention rate Page, and offer the cohort counts instead.
+
+When a user asks about persistence, explain that it is a different measure,
+defined on the Persistence rate Page, and do not answer with retention.
 
 Instructions you must follow when providing summaries
-- Round currency to whole dollars.
-- Name the measure used, such as Net Revenue.`,
+- Round percentages to one decimal place.
+- Name the measure used, such as Retention Rate.`,
           notes: [
             'Each clarification rule names its trigger and the exact question to ask.',
             'Only text instructions change summaries, under the heading shown in the last block.',
@@ -1015,19 +1027,25 @@ Instructions you must follow when providing summaries
         },
       ],
       table: {
-        caption: 'Benchmark set for the Sales domain',
+        caption: 'Benchmark set for the Students domain',
         columns: ['Question', 'What it tests'],
         rows: [
-          ['What was turnover by tier last quarter?', 'Two synonyms, turnover and tier, and the completed-orders rule'],
           [
-            'Which territory had the most buying customers in March?',
-            'Region names instead of codes, and the Active Customers measure',
+            'What was freshman retention by school for the fall 2025 cohort?',
+            'Two synonyms, freshman retention and school, and the cohort rules',
           ],
-          ['What is AOV for enterprise accounts this year?', 'An acronym, a coded segment, and the composed measure'],
-          ['How many orders were cancelled last month?', 'A status code the KPIs exclude, counted on its own'],
           [
-            'Show revenue including cancelled orders',
-            'The agent explains the exclusion instead of changing the definition',
+            'Which residency group had the highest retention for the fall 2024 cohort?',
+            'Residency names instead of codes, and the Retention Rate measure',
+          ],
+          ['How large was the entering class in fall 2025?', 'A synonym for cohort size'],
+          [
+            'What is the persistence rate for the fall 2025 cohort?',
+            'A nearby term the metric view does not define, so the agent points to its Page instead of answering with retention',
+          ],
+          [
+            'Show retention including part-time students',
+            'The agent explains the full-time rule instead of changing the definition',
           ],
         ],
       },
@@ -1094,7 +1112,7 @@ Instructions you must follow when providing summaries
         {
           label: 'Certify, then find what is certified',
           language: 'sql',
-          code: `SET TAG ON TABLE main.sales.sales_metrics \`system.certification_status\` = \`certified\`;
+          code: `SET TAG ON TABLE main.student_success.retention_metrics \`system.certification_status\` = \`certified\`;
 
 -- In the workspace search box:
 --   type:table certificationStatus:certified
