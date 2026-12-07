@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
   {
     question: 'Why does my OWL rule not flag missing data?',
     answer:
-      'OWL assumes an open world, where a fact that is not recorded is unknown rather than false. A rule that every employee has exactly one department makes a reasoner conclude that an employee with none recorded has an unknown department. Use SHACL shapes when data must pass or fail a check.',
+      'OWL assumes an open world, where a fact that is not recorded is unknown rather than false. A rule that every course has exactly one department makes a reasoner conclude that a course with none recorded has an unknown department. Use SHACL shapes when data must pass or fail a check.',
     links: [{ label: 'SHACL', url: 'https://www.w3.org/TR/shacl/' }],
   },
   {

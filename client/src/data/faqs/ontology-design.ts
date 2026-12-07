@@ -4,7 +4,7 @@ export const faqs: Faq[] = [
   {
     question: 'What is a competency question?',
     answer:
-      'A question the ontology must be able to answer, written with domain experts before modeling starts, such as which employees work on a project led by someone outside their department. Each question gets an expected answer over sample data and becomes a query that runs as a test on every change.',
+      'A question the ontology must be able to answer, written with domain experts before modeling starts, such as which students take a course offered outside their major’s department. Each question gets an expected answer over sample data and becomes a query that runs as a test on every change.',
   },
   {
     kind: 'decision',
@@ -17,12 +17,12 @@ export const faqs: Faq[] = [
     kind: 'tradeoff',
     question: 'Should IRIs be readable names or opaque codes?',
     answer:
-      'Readable IRIs such as ex:Employee are easier to work with in small business ontologies whose names are stable. Opaque IRIs such as GO:0008150 survive renames and suit large, multilingual, or long-lived ontologies, but need tools that show labels. In both cases the IRI never changes, and the label carries the name people read.',
+      'Readable IRIs such as ex:Student are easier to work with in small business ontologies whose names are stable. Opaque IRIs such as GO:0008150 survive renames and suit large, multilingual, or long-lived ontologies, but need tools that show labels. In both cases the IRI never changes, and the label carries the name people read.',
   },
   {
-    question: 'Why did my reasoner classify a team as a project?',
+    question: 'Why did my reasoner classify a workshop as a course section?',
     answer:
-      'rdfs:domain and rdfs:range are inference rules, not checks. If ledBy has the domain Project, anything that is ledBy someone is inferred to be a Project. Widen the domain to a shared parent, or leave it out, and check data with SHACL instead.',
+      'rdfs:domain and rdfs:range are inference rules, not checks. If taughtBy has the domain CourseSection, anything that is taughtBy someone is inferred to be a CourseSection. Widen the domain to a shared parent, or leave it out, and check data with SHACL instead.',
   },
   {
     question: 'How do I retire a term without breaking consumers?',

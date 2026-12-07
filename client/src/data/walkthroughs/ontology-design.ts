@@ -189,11 +189,11 @@ export const walkthrough: Walkthrough = {
       points: [
         {
           strong: 'Use the experts’ words.',
-          text: 'Write questions such as which projects have no employee from the department that owns them, not questions phrased in class and property names you have not designed yet.',
+          text: 'Write questions such as which courses have no instructor assigned for next term, not questions phrased in class and property names you have not designed yet.',
         },
         {
           strong: 'Cover structure and data.',
-          text: 'Some questions ask what kinds of things exist, such as which kinds of contracts the organization signs. Others ask about the data, such as which contracts expire this quarter. You need both.',
+          text: 'Some questions ask what kinds of things exist, such as which kinds of credentials the institution awards. Others ask about the data, such as which students have not registered for next term. You need both.',
         },
         {
           strong: 'Fix the expected answer.',
@@ -208,15 +208,15 @@ export const walkthrough: Walkthrough = {
         {
           label: 'A competency question as a SPARQL test',
           language: 'sparql',
-          code: `# Which employees work on a project led by someone outside their department?
+          code: `# Which students take a course offered outside their major's department?
 PREFIX ex: <https://example.org/>
 
-SELECT ?employee ?project WHERE {
-  ?employee ex:worksOn      ?project ;
-            ex:inDepartment ?dept .
-  ?project  ex:ledBy        ?lead .
-  ?lead     ex:inDepartment ?leadDept .
-  FILTER (?dept != ?leadDept)
+SELECT ?student ?course WHERE {
+  ?student ex:enrolledIn ?course ;
+           ex:hasMajor   ?major .
+  ?major   ex:offeredBy  ?majorDept .
+  ?course  ex:offeredBy  ?courseDept .
+  FILTER (?majorDept != ?courseDept)
 }`,
           notes: [
             'Store the expected rows next to the query and compare them in CI.',
@@ -281,7 +281,7 @@ SELECT ?employee ?project WHERE {
       points: [
         {
           strong: 'Pick one naming convention.',
-          text: 'Classes are singular nouns in UpperCamelCase, such as Employee or ProjectAssignment. Properties are lowerCamelCase verb phrases that read as a sentence, such as worksOn, inDepartment, or ledBy.',
+          text: 'Classes are singular nouns in UpperCamelCase, such as Student or CourseSection. Properties are lowerCamelCase verb phrases that read as a sentence, such as enrolledIn, offeredBy, or taughtBy.',
         },
         {
           strong: 'Keep labels apart from identifiers.',
@@ -289,11 +289,11 @@ SELECT ?employee ?project WHERE {
         },
         {
           strong: 'Define with genus and differentia.',
-          text: 'Name the parent class, then what sets this class apart. For example, an Employee is a Person who has an employment contract with the organization. Avoid circular definitions such as an employee is someone who is employed.',
+          text: 'Name the parent class, then what sets this class apart. For example, a Student is a Person who is admitted to and enrolled in a program at the institution. Avoid circular definitions such as a student is someone who studies.',
         },
         {
           strong: 'One concept per class.',
-          text: 'A class such as ShipsAndAircraft merges two concepts. Create two classes, with a shared parent if you need one.',
+          text: 'A class such as StudentsAndAlumni merges two concepts. Create two classes, with a shared parent if you need one.',
         },
         {
           strong: 'Use a namespace you will always control.',
@@ -310,21 +310,23 @@ SELECT ?employee ?project WHERE {
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-ex:Employee a owl:Class ;
+ex:Student a owl:Class ;
   rdfs:subClassOf ex:Person ;
-  rdfs:label      "Employee"@en ;
-  skos:altLabel   "Staff member"@en, "Worker"@en ;
-  skos:definition "A person who has an employment contract with the organization."@en ;
-  dcterms:source  <https://example.org/policies/employment> ;
+  rdfs:label      "Student"@en ;
+  skos:altLabel   "Learner"@en, "Enrolled student"@en ;
+  skos:definition "A person who is admitted to and enrolled in a program at the institution."@en ;
+  dcterms:source  <https://example.org/policies/enrollment> ;
   rdfs:isDefinedBy <https://example.org/ontology/core> .`,
-          notes: ['The definition names the parent class (person) and what sets an employee apart (the contract).'],
+          notes: [
+            'The definition names the parent class (person) and what sets a student apart (admission and enrollment in a program).',
+          ],
         },
       ],
       options: {
         caption: 'Readable or opaque identifiers',
         rows: [
           {
-            option: 'Readable IRIs, such as ex:Employee',
+            option: 'Readable IRIs, such as ex:Student',
             when: 'A small business ontology in one language, with names that are unlikely to change.',
             tradeoffs:
               'Easy to read in data, queries, and code. When the business renames a concept, you either keep a misleading IRI or deprecate it and mint a new one.',
@@ -352,31 +354,31 @@ ex:Employee a owl:Class ;
       points: [
         {
           strong: 'Test every subclass with every.',
-          text: 'Every Manager is an Employee, so Manager is a subclass of Employee. Every Wheel is a Car is false, because a wheel is part of a car. Use a part-whole property instead of rdfs:subClassOf.',
+          text: 'Every Undergraduate is a Student, so Undergraduate is a subclass of Student. Every Classroom is a Building is false, because a classroom is part of a building. Use a part-whole property instead of rdfs:subClassOf.',
         },
         {
           strong: 'Keep instances out of the class tree.',
-          text: 'France is an individual of the class Country, not a subclass of it. Ask whether the thing can have instances of its own. If it cannot, it is an individual.',
+          text: 'Fall 2026 is an individual of the class Term, not a subclass of it. Ask whether the thing can have instances of its own. If it cannot, it is an individual.',
         },
         {
           strong: 'Domain and range infer; they do not check.',
-          text: 'If ledBy has the domain Project, anything that is ledBy someone is inferred to be a Project. Overly specific domains and ranges cause wrong inferences, and several rdfs:domain statements mean the subject belongs to every listed class, not any of them. Keep domains and ranges general, use owl:unionOf for either-or, and check data with SHACL.',
+          text: 'If taughtBy has the domain CourseSection, anything that is taughtBy someone is inferred to be a CourseSection. Overly specific domains and ranges cause wrong inferences, and several rdfs:domain statements mean the subject belongs to every listed class, not any of them. Keep domains and ranges general, use owl:unionOf for either-or, and check data with SHACL.',
         },
         {
           strong: 'Declare disjoint siblings.',
-          text: 'If Employee and Contractor cannot overlap, say so with owl:disjointWith. Without it, a reasoner cannot catch an individual typed as both.',
+          text: 'If Course and Program cannot overlap, say so with owl:disjointWith. Without it, a reasoner cannot catch an individual typed as both. Leave Student and Employee open to overlap, because a student worker is both.',
         },
         {
           strong: 'Assert a simple tree and let the reasoner build the rest.',
-          text: 'Give each class one asserted parent where you can, and define classes such as RemoteEmployee with restrictions so the reasoner infers extra parents. A hand-maintained web of multiple parents is hard to keep correct.',
+          text: 'Give each class one asserted parent where you can, and define classes such as TransferStudent with restrictions so the reasoner infers extra parents. A hand-maintained web of multiple parents is hard to keep correct.',
         },
         {
           strong: 'Make a relationship a thing when it has attributes.',
-          text: 'A role and a start date describe the assignment, not the employee or the project. Model an Assignment class, the n-ary relation pattern. RDF 1.2 triple terms suit lighter annotations on a single statement, such as its source or confidence.',
+          text: 'A grade and a term describe the enrollment, not the student or the course section. Model an Enrollment class, the n-ary relation pattern. RDF 1.2 triple terms suit lighter annotations on a single statement, such as its source or confidence.',
         },
         {
           strong: 'Use controlled values, not free text.',
-          text: 'When a property takes a value from a fixed list, such as active, on hold, or closed, model the values as individuals or SKOS concepts so they can carry labels and definitions.',
+          text: 'When a property takes a value from a fixed list, such as enrolled, on leave, or withdrawn, model the values as individuals or SKOS concepts so they can carry labels and definitions.',
         },
         {
           strong: 'Keep application details out of the core.',
@@ -391,29 +393,28 @@ ex:Employee a owl:Class ;
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-ex:ledBy  rdfs:domain ex:Project ;
-          rdfs:range  ex:Employee .
-ex:Team   owl:disjointWith ex:Project .
+ex:taughtBy  rdfs:domain ex:CourseSection ;
+             rdfs:range  ex:Instructor .
+ex:Workshop  owl:disjointWith ex:CourseSection .
 
-ex:teamA  a ex:Team ;
-          ex:ledBy ex:bob .
-# A reasoner infers ex:teamA is a Project, which contradicts the disjointness.`,
+ex:writingWorkshop  a ex:Workshop ;
+                    ex:taughtBy ex:drLee .
+# A reasoner infers ex:writingWorkshop is a CourseSection, which contradicts the disjointness.`,
           notes: [
-            'The data is fine; the domain is too narrow. Widen it, for example to a shared parent of Project and Team.',
+            'The data is fine; the domain is too narrow. Widen it, for example to a shared parent of CourseSection and Workshop, such as LearningActivity.',
           ],
         },
         {
-          label: 'The n-ary relation pattern for an assignment',
+          label: 'The n-ary relation pattern for an enrollment',
           language: 'turtle',
-          code: `@prefix ex:  <https://example.org/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+          code: `@prefix ex: <https://example.org/> .
 
-ex:assignment42 a ex:Assignment ;
-  ex:assignee   ex:alice ;
-  ex:assignedTo ex:projectA ;
-  ex:role       ex:TechLead ;
-  ex:startDate  "2026-01-05"^^xsd:date .`,
-          notes: ['A plain ex:alice ex:worksOn ex:projectA triple has nowhere to hold the role or the start date.'],
+ex:enrollment42 a ex:Enrollment ;
+  ex:student ex:maria ;
+  ex:section ex:bio101Fall2026 ;
+  ex:term    ex:fall2026 ;
+  ex:grade   "A-" .`,
+          notes: ['A plain ex:maria ex:enrolledIn ex:bio101 triple has nowhere to hold the term or the grade.'],
         },
       ],
       links: [
@@ -433,7 +434,7 @@ ex:assignment42 a ex:Assignment ;
       points: [
         {
           strong: 'Layer the modules.',
-          text: 'A core module holds shared concepts such as Person, Organization, and Product. Domain modules such as Finance or HR import the core, and application modules import the domains they need. Nothing imports upward.',
+          text: 'A core module holds shared concepts such as Person, Organization, and Term. Domain modules such as Academics or Financial Aid import the core, and application modules import the domains they need. Nothing imports upward.',
         },
         {
           strong: 'Keep the schema apart from the data.',
@@ -457,17 +458,17 @@ ex:assignment42 a ex:Assignment ;
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-<https://example.org/ontology/hr> a owl:Ontology ;
-  dcterms:title    "HR ontology"@en ;
+<https://example.org/ontology/academics> a owl:Ontology ;
+  dcterms:title    "Academics ontology"@en ;
   dcterms:license  <https://creativecommons.org/licenses/by/4.0/> ;
-  owl:versionIRI   <https://example.org/ontology/hr/2.1.0> ;
+  owl:versionIRI   <https://example.org/ontology/academics/2.1.0> ;
   owl:versionInfo  "2.1.0" ;
   owl:imports      <https://example.org/ontology/core> .
 
-ex:Contractor a owl:Class ;
-  owl:deprecated      true ;
-  dcterms:isReplacedBy ex:ExternalWorker ;
-  rdfs:comment        "Deprecated in 2.0.0. Use ExternalWorker."@en .`,
+ex:Freshman a owl:Class ;
+  owl:deprecated       true ;
+  dcterms:isReplacedBy ex:FirstYearStudent ;
+  rdfs:comment         "Deprecated in 2.0.0. Use FirstYearStudent."@en .`,
         },
       ],
     },
@@ -488,13 +489,13 @@ ex:Contractor a owl:Class ;
         {
           title: 'Reason on every change',
           body: 'Fail the build when the ontology is inconsistent or a class is unsatisfiable, meaning it can have no instances.',
-          code: 'robot reason --reasoner ELK --input hr.ttl --output hr-reasoned.ttl',
+          code: 'robot reason --reasoner ELK --input academics.ttl --output academics-reasoned.ttl',
         },
         {
           title: 'Check the metadata and the data',
           body: 'Run a quality report, SPARQL checks that must return no rows, such as classes without a definition, and SHACL shapes over sample data.',
-          code: `robot report --input hr.ttl --output report.tsv
-robot verify --input hr.ttl --queries tests/missing-definitions.rq --output-dir results/`,
+          code: `robot report --input academics.ttl --output report.tsv
+robot verify --input academics.ttl --queries tests/missing-definitions.rq --output-dir results/`,
         },
         {
           title: 'Run the competency queries',

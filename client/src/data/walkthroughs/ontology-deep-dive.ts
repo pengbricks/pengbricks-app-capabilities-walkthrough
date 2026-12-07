@@ -85,23 +85,23 @@ export const walkthrough: Walkthrough = {
       points: [
         {
           strong: 'An ontology answers three questions.',
-          text: 'What kinds of things exist, such as Employee, Project, and Department. How they relate, such as an employee works on a project. What constraints apply, such as every employee belongs to exactly one department.',
+          text: 'What kinds of things exist, such as Student, Course, and Department. How they relate, such as a student enrolls in a course. What constraints apply, such as every course belongs to exactly one department.',
         },
         {
           strong: 'It is more than a taxonomy.',
-          text: 'A taxonomy says a manager is an employee. An ontology can also say a project has employees, a department has a manager, and an employee cannot be a department.',
+          text: 'A taxonomy says an undergraduate is a student. An ontology can also say a course has enrolled students, a department has a chair, and a student cannot be a course.',
         },
         {
           strong: 'RDF writes each fact as a triple.',
-          text: 'In Alice works on Project A, Alice is the subject, works on is the predicate, and Project A is the object. Subjects and objects become nodes, and predicates become edges. URIs identify resources without ambiguity, and literals hold values such as names, numbers, and dates.',
+          text: 'In Maria enrolls in BIO 101, Maria is the subject, enrolls in is the predicate, and BIO 101 is the object. Subjects and objects become nodes, and predicates become edges. URIs identify resources without ambiguity, and literals hold values such as names, numbers, and dates.',
         },
         {
           strong: 'OWL adds rules a reasoner can use.',
-          text: 'OWL can say Employee and Project are disjoint, worksOn is the inverse of hasWorker, every employee has exactly one department, isPartOf is transitive, and a project leader must be an employee. If the data says Alice is both an employee and a project, the reasoner flags an inconsistency.',
+          text: 'OWL can say Student and Course are disjoint, enrolledIn is the inverse of hasEnrollee, every course has exactly one department, isPartOf is transitive, and a course’s instructor must be a faculty member. If the data says Maria is both a student and a course, the reasoner flags an inconsistency.',
         },
         {
           strong: 'Together they form a pipeline.',
-          text: 'Define the employee and project ontology in OWL, store the individual facts as RDF, and run a reasoner to validate the model and derive relationships nobody wrote down.',
+          text: 'Define the student and course ontology in OWL, store the individual facts as RDF, and run a reasoner to validate the model and derive relationships nobody wrote down.',
         },
       ],
       examples: [
@@ -111,12 +111,12 @@ export const walkthrough: Walkthrough = {
           code: `@prefix ex:  <https://example.org/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
-ex:alice     rdf:type   ex:Employee .
-ex:alice     ex:worksOn ex:projectA .
-ex:projectA  ex:name    "Customer Portal" .`,
+ex:maria   rdf:type      ex:Student .
+ex:maria   ex:enrolledIn ex:bio101 .
+ex:bio101  ex:title      "Introduction to Biology" .`,
           notes: [
             'Each line is one fact: subject, predicate, object.',
-            'ex:alice and ex:projectA are URIs, and "Customer Portal" is a literal.',
+            'ex:maria and ex:bio101 are URIs, and "Introduction to Biology" is a literal.',
           ],
         },
         {
@@ -126,19 +126,19 @@ ex:projectA  ex:name    "Customer Portal" .`,
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-ex:Employee  a owl:Class ; owl:disjointWith ex:Project .
-ex:Project   a owl:Class .
+ex:Student    a owl:Class ; owl:disjointWith ex:Course .
+ex:Course     a owl:Class .
 
-ex:worksOn   a owl:ObjectProperty ;
-             rdfs:domain ex:Employee ;
-             rdfs:range  ex:Project ;
-             owl:inverseOf ex:hasWorker .
+ex:enrolledIn a owl:ObjectProperty ;
+              rdfs:domain ex:Student ;
+              rdfs:range  ex:Course ;
+              owl:inverseOf ex:hasEnrollee .
 
-ex:isPartOf  a owl:TransitiveProperty .`,
+ex:isPartOf   a owl:TransitiveProperty .`,
           notes: [
-            'disjointWith lets a reasoner flag anything typed as both an Employee and a Project.',
-            'inverseOf means ex:alice ex:worksOn ex:projectA also implies ex:projectA ex:hasWorker ex:alice.',
-            'TransitiveProperty means that if A is part of B and B is part of C, then A is part of C.',
+            'disjointWith lets a reasoner flag anything typed as both a Student and a Course.',
+            'inverseOf means ex:maria ex:enrolledIn ex:bio101 also implies ex:bio101 ex:hasEnrollee ex:maria.',
+            'TransitiveProperty means that if a section is part of a course and the course is part of a program, the section is part of the program.',
           ],
         },
       ],
@@ -157,11 +157,11 @@ ex:isPartOf  a owl:TransitiveProperty .`,
       points: [
         {
           strong: 'Open world: missing is unknown, not false.',
-          text: 'If the ontology says every employee has exactly one department and Bob has none recorded, a reasoner does not report an error. It concludes Bob has a department that is not yet known.',
+          text: 'If the ontology says every course has exactly one department and BIO 101 has none recorded, a reasoner does not report an error. It concludes BIO 101 has a department that is not yet known.',
         },
         {
           strong: 'No unique name assumption.',
-          text: 'Two URIs can refer to the same thing unless you say they differ. If Alice has two departments and the rule says exactly one, a reasoner may infer the two departments are the same, not flag a violation. Use owl:differentFrom or owl:AllDifferent when names must be distinct.',
+          text: 'Two URIs can refer to the same thing unless you say they differ. If BIO 101 has two departments and the rule says exactly one, a reasoner may infer the two departments are the same instead of flagging a violation. Use owl:differentFrom or owl:AllDifferent when names must be distinct.',
         },
         {
           strong: 'Inconsistency comes from contradictions.',
@@ -189,7 +189,7 @@ ex:isPartOf  a owl:TransitiveProperty .`,
           },
           {
             option: 'SHACL',
-            when: 'Data must pass or fail checks, such as every employee has exactly one department.',
+            when: 'Data must pass or fail checks, such as every course has exactly one department.',
             tradeoffs:
               'Closed-world validation with a machine-readable report of each violation. It checks the data you have and infers nothing new.',
           },
@@ -199,20 +199,20 @@ ex:isPartOf  a owl:TransitiveProperty .`,
       },
       examples: [
         {
-          label: 'A SHACL shape that rejects an employee without exactly one department',
+          label: 'A SHACL shape that rejects a course without exactly one department',
           language: 'turtle',
           code: `@prefix ex: <https://example.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
-ex:EmployeeShape a sh:NodeShape ;
-  sh:targetClass ex:Employee ;
+ex:CourseShape a sh:NodeShape ;
+  sh:targetClass ex:Course ;
   sh:property [
-    sh:path ex:inDepartment ;
+    sh:path ex:offeredBy ;
     sh:class ex:Department ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
   ] .`,
-          notes: ['An employee with zero or two departments produces a violation in the validation report.'],
+          notes: ['A course with zero or two departments produces a violation in the validation report.'],
         },
       ],
       links: [
@@ -240,7 +240,7 @@ ex:EmployeeShape a sh:NodeShape ;
             kind: 'store',
             domain: 'data',
             icon: 'database',
-            detail: 'Relational data, such as Delta tables of employees, projects, and departments.',
+            detail: 'Relational data, such as Delta tables of students, courses, and departments.',
           },
           {
             id: 'map',

@@ -10,7 +10,7 @@ export const faqs: Faq[] = [
   {
     question: 'How do I put existing tables into a domain?',
     answer:
-      'Tag their catalog or schema with the domain tag, and every table and view inside inherits it. For a single asset, tag the asset or use Add to Domain on the domain page. Tagging an asset with a subdomain tag such as sales/retail does not also tag it with the parent tag.',
+      'Tag their catalog or schema with the domain tag, and every table and view inside inherits it. For a single asset, tag the asset or use Add to Domain on the domain page. Tagging an asset with a subdomain tag such as students/enrollment does not also tag it with the parent tag.',
     links: [{ label: 'Domains and subdomains', url: 'https://docs.databricks.com/aws/en/uc-semantics/domains' }],
   },
   {
@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   {
     question: 'How many synonyms should a measure or Page have?',
     answer:
-      'Only the ones people use, usually two to five. A metric view field or measure accepts up to 10. Take them from real questions and reports, and give a related but different concept, such as bookings next to net revenue, its own Page.',
+      'Only the ones people use, usually two to five. A metric view field or measure accepts up to 10. Take them from real questions and reports, and give a related but different concept, such as persistence next to retention, its own Page.',
     links: [
       {
         label: 'Agent metadata in metric views',
