@@ -68,109 +68,6 @@ export const walkthrough: Walkthrough = {
   ],
   sections: [
     {
-      id: 'concepts',
-      heading: 'Ontology, RDF, and OWL in plain terms',
-      prose:
-        'Three terms come up whenever people talk about ontologies, and they work at different levels. RDF is the data format, the ontology is the conceptual model, and OWL is the vocabulary for expressing richer constraints and relationships. RDF provides the graph, and OWL provides the formal semantics a reasoner needs to infer new facts.',
-      table: {
-        caption: 'The short version',
-        columns: ['Term', 'What it is'],
-        rows: [
-          ['Ontology', 'A shared model of what exists in a domain and how those things relate.'],
-          ['RDF (Resource Description Framework)', 'A standard way to write facts as subject, predicate, object triples, which together form a graph.'],
-          ['RDFS (RDF Schema)', 'Basic modeling on top of RDF: classes, subclasses, and the domain and range of a property. Useful, but limited.'],
-          ['OWL (Web Ontology Language)', 'A richer language, built on RDF and RDFS, for defining ontology rules so a reasoner can infer facts and find contradictions.'],
-        ],
-      },
-      points: [
-        {
-          strong: 'An ontology is more than a taxonomy.',
-          text: 'A taxonomy says a manager is an employee. An ontology can also say a project has employees, a department has a manager, and an employee cannot be a department. It answers what kinds of things exist (Employee, Project, Department), how they relate (an employee works on a project), and what constraints apply (every employee belongs to exactly one department).',
-        },
-        {
-          strong: 'RDF writes each fact as a triple.',
-          text: 'Alice works on Project A is one triple: Alice is the subject, works on is the predicate, Project A is the object. Subjects and objects become nodes, predicates become edges. URIs identify resources without ambiguity, and literals hold values such as names, numbers, and dates.',
-        },
-        {
-          strong: 'OWL adds rules a reasoner can use.',
-          text: 'OWL can say Employee and Project are disjoint, worksOn is the inverse of hasWorker, every employee has exactly one department, isPartOf is transitive, and a project leader must be an employee. If the data says Alice is both an employee and a project, an OWL reasoner flags the contradiction.',
-        },
-        {
-          strong: 'Put together, they form a pipeline.',
-          text: 'Define the employee and project ontology in OWL, store the individual facts as RDF, and run a reasoner to validate the data and derive relationships nobody wrote down.',
-        },
-      ],
-      examples: [
-        {
-          label: 'RDF triples in Turtle syntax',
-          language: 'turtle',
-          code: `@prefix ex:  <https://example.org/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-
-ex:alice     rdf:type   ex:Employee .
-ex:alice     ex:worksOn ex:projectA .
-ex:projectA  ex:name    "Customer Portal" .`,
-          notes: [
-            'Each line is one fact: subject, predicate, object.',
-            'ex:alice and ex:projectA are URIs; "Customer Portal" is a literal.',
-          ],
-        },
-        {
-          label: 'OWL rules over the same vocabulary',
-          language: 'turtle',
-          code: `@prefix ex:   <https://example.org/> .
-@prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-ex:Employee  a owl:Class ; owl:disjointWith ex:Project .
-ex:Project   a owl:Class .
-
-ex:worksOn   a owl:ObjectProperty ;
-             rdfs:domain ex:Employee ;
-             rdfs:range  ex:Project ;
-             owl:inverseOf ex:hasWorker .
-
-ex:isPartOf  a owl:TransitiveProperty .`,
-          notes: [
-            'disjointWith lets a reasoner flag anything typed as both an Employee and a Project.',
-            'inverseOf means ex:alice ex:worksOn ex:projectA also implies ex:projectA ex:hasWorker ex:alice.',
-            'TransitiveProperty means A part of B and B part of C implies A part of C.',
-          ],
-        },
-      ],
-      options: {
-        caption: 'Where these ideas show up in Genie Ontology',
-        rows: [
-          {
-            option: 'Concepts and classes',
-            when: 'You need to name the kinds of things the business talks about, such as Customer or Project.',
-            tradeoffs:
-              'In OWL, a class. In Genie Ontology, a Page defines the concept in words, and a domain or subdomain groups the assets that hold it.',
-          },
-          {
-            option: 'Relationships between things',
-            when: 'You need to say how concepts connect, such as an order belonging to a customer.',
-            tradeoffs:
-              'In RDF, a predicate on a triple. In Unity Catalog, primary and foreign key constraints, joins inside a metric view, and the related assets listed on a Page.',
-          },
-          {
-            option: 'Rules and calculations',
-            when: 'A definition must come out the same everywhere, such as revenue from completed orders only.',
-            tradeoffs:
-              'OWL states logical constraints for a reasoner. A metric view states the calculation as governed SQL. Neither replaces the other: OWL infers facts, a metric view computes numbers.',
-          },
-        ],
-        recommendation:
-          'Genie Ontology applies the same idea, a shared model of the business, with Unity Catalog objects instead of RDF triples and OWL axioms. If your organization already keeps an OWL or RDF ontology, use it as the source for Page definitions, synonyms, and domain structure.',
-      },
-      links: [
-        { label: 'W3C RDF 1.1 Primer', url: 'https://www.w3.org/TR/rdf11-primer/' },
-        { label: 'W3C OWL 2 Primer', url: 'https://www.w3.org/TR/owl2-primer/' },
-        { label: 'RDF 1.1 Turtle', url: 'https://www.w3.org/TR/turtle/' },
-        { label: 'Genie Ontology', url: 'https://docs.databricks.com/aws/en/genie/genie-ontology' },
-      ],
-    },
-    {
       id: 'layers',
       heading: 'How modeled knowledge reaches an answer',
       prose:
@@ -559,6 +456,8 @@ ex:isPartOf  a owl:TransitiveProperty .`,
     },
   ],
   related: [
+    { slug: 'ontology-deep-dive', title: 'Ontologies deep dive: RDF, OWL, and the wider landscape' },
+    { slug: 'ontology-design', title: 'Ontology design best practices' },
     { slug: 'domains-subdomains', title: 'Databricks Domains and Subdomains' },
     { slug: 'pages', title: 'Databricks Pages' },
     { slug: 'unity-catalog-edm', title: 'Unity Catalog with an enterprise data management program' },

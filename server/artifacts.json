@@ -10093,6 +10093,54 @@
           "section": "run-it"
         }
       ]
+    },
+    "ontology-deep-dive": {
+      "bundle": "docs/guides",
+      "onePager": "docs/guides/ontology-deep-dive.md",
+      "code": [],
+      "jobs": [],
+      "docs": [
+        {
+          "label": "W3C RDF 1.1 Primer",
+          "url": "https://www.w3.org/TR/rdf11-primer/"
+        },
+        {
+          "label": "W3C OWL 2 Primer",
+          "url": "https://www.w3.org/TR/owl2-primer/"
+        },
+        {
+          "label": "SHACL",
+          "url": "https://www.w3.org/TR/shacl/"
+        },
+        {
+          "label": "Genie Ontology",
+          "url": "https://docs.databricks.com/aws/en/genie/genie-ontology"
+        }
+      ]
+    },
+    "ontology-design": {
+      "bundle": "docs/guides",
+      "onePager": "docs/guides/ontology-design.md",
+      "code": [],
+      "jobs": [],
+      "docs": [
+        {
+          "label": "Ontology Development 101",
+          "url": "https://protege.stanford.edu/publications/ontology_development/ontology101.pdf"
+        },
+        {
+          "label": "ROBOT",
+          "url": "https://robot.obolibrary.org/"
+        },
+        {
+          "label": "Defining n-ary relations",
+          "url": "https://www.w3.org/TR/swbp-n-aryRelations/"
+        },
+        {
+          "label": "Test and monitor a Genie Agent",
+          "url": "https://docs.databricks.com/aws/en/genie/benchmarks"
+        }
+      ]
     }
   }
 }

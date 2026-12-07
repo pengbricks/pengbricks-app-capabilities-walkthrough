@@ -2,21 +2,6 @@ import type { Faq } from './types.ts';
 
 export const faqs: Faq[] = [
   {
-    question: 'What is the difference between an ontology, RDF, and OWL?',
-    answer:
-      'An ontology is the conceptual model: what exists in a domain and how things relate. RDF is the data format that writes facts as subject, predicate, object triples, which together form a graph. OWL is a language built on RDF and RDFS for expressing richer rules, such as disjoint classes, inverse and transitive properties, and cardinality, so a reasoner can infer facts and detect contradictions.',
-    links: [
-      { label: 'W3C RDF 1.1 Primer', url: 'https://www.w3.org/TR/rdf11-primer/' },
-      { label: 'W3C OWL 2 Primer', url: 'https://www.w3.org/TR/owl2-primer/' },
-    ],
-  },
-  {
-    question: 'Is Genie Ontology an RDF or OWL ontology?',
-    answer:
-      'No. Genie Ontology uses the same idea, a shared model of the business, but builds it from Unity Catalog objects: domains, Pages, metric views, certification, and curated Genie Agents. An existing OWL or RDF ontology is still a good source for Page definitions, synonyms, and domain structure.',
-    links: [{ label: 'Genie Ontology', url: 'https://docs.databricks.com/aws/en/genie/genie-ontology' }],
-  },
-  {
     question: 'What is the difference between a Page and a metric view?',
     answer:
       'A metric view holds the calculation, and a Page holds the definition in words. A Page has an owner, synonyms, a description, a body, sources, and related assets, but it holds no logic. Keep the measure in a metric view and link the Page to it.',
