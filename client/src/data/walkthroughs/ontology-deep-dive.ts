@@ -272,7 +272,8 @@ ex:EmployeeShape a sh:NodeShape ;
             kind: 'highlight',
             domain: 'governance',
             icon: 'data-model',
-            detail: 'OWL classes and properties, plus a reasoner that adds inferred triples and reports contradictions.',
+            detail:
+              'OWL classes and properties, plus a reasoner that adds inferred triples and reports contradictions.',
           },
           {
             id: 'sparql',
@@ -315,7 +316,10 @@ ex:EmployeeShape a sh:NodeShape ;
         rows: [
           ['SPARQL 1.1', 'Query and update RDF graphs, including property paths and federated queries.'],
           ['SHACL', 'Validate RDF data against shapes with closed-world rules.'],
-          ['SKOS', 'Publish taxonomies and thesauri: concepts, broader and narrower terms, and preferred and alternate labels.'],
+          [
+            'SKOS',
+            'Publish taxonomies and thesauri: concepts, broader and narrower terms, and preferred and alternate labels.',
+          ],
           ['JSON-LD', 'Write RDF as JSON, commonly used to embed schema.org markup in web pages.'],
           ['R2RML', 'Map relational tables and columns to RDF triples.'],
           ['PROV-O', 'Describe provenance: which activity and agent produced a piece of data.'],
@@ -434,7 +438,8 @@ ex:EmployeeShape a sh:NodeShape ;
                 state: 'optional',
                 text: 'Elsewhere',
                 sub: 'pipeline expectations',
-                detail: 'Data quality checks belong in pipeline expectations and data quality monitoring, not in the ontology.',
+                detail:
+                  'Data quality checks belong in pipeline expectations and data quality monitoring, not in the ontology.',
               },
             ],
           },

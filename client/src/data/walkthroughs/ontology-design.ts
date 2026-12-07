@@ -81,7 +81,8 @@ export const walkthrough: Walkthrough = {
             row: 0,
             domain: 'neutral',
             icon: 'users',
-            detail: 'Who uses the ontology, which applications or agents consume it, what is out of scope, and the questions it must answer.',
+            detail:
+              'Who uses the ontology, which applications or agents consume it, what is out of scope, and the questions it must answer.',
           },
           {
             id: 'reuse',
@@ -91,7 +92,8 @@ export const walkthrough: Walkthrough = {
             row: 0,
             domain: 'data',
             icon: 'data-search',
-            detail: 'Search existing ontologies for the concepts in the questions, and take or map their terms before creating new ones.',
+            detail:
+              'Search existing ontologies for the concepts in the questions, and take or map their terms before creating new ones.',
           },
           {
             id: 'model',
@@ -113,7 +115,8 @@ export const walkthrough: Walkthrough = {
             kind: 'gate',
             domain: 'governance',
             icon: 'checklist',
-            detail: 'The ontology is consistent, no class is unsatisfiable, sample data passes the shapes, and each competency query returns its expected answer.',
+            detail:
+              'The ontology is consistent, no class is unsatisfiable, sample data passes the shapes, and each competency query returns its expected answer.',
           },
           {
             id: 'publish',
@@ -124,7 +127,8 @@ export const walkthrough: Walkthrough = {
             kind: 'store',
             domain: 'orchestration',
             icon: 'workflow',
-            detail: 'A tagged release with a version IRI, generated documentation, and a changelog that says what breaks.',
+            detail:
+              'A tagged release with a version IRI, generated documentation, and a changelog that says what breaks.',
           },
           {
             id: 'govern',
@@ -134,7 +138,8 @@ export const walkthrough: Walkthrough = {
             row: 1,
             domain: 'neutral',
             icon: 'list',
-            detail: 'Change requests arrive with the question or example that motivates them, and owners approve meaning before modeling starts.',
+            detail:
+              'Change requests arrive with the question or example that motivates them, and owners approve meaning before modeling starts.',
           },
         ],
         edges: [
@@ -557,13 +562,25 @@ ex:ClassMetadataShape a sh:NodeShape ;
         caption: 'Design practice and its Genie Ontology counterpart',
         columns: ['Practice', 'In Genie Ontology'],
         rows: [
-          ['Competency questions as tests', 'Genie benchmarks: business questions with the SQL that returns the right answer, scored before and after each change.'],
+          [
+            'Competency questions as tests',
+            'Genie benchmarks: business questions with the SQL that returns the right answer, scored before and after each change.',
+          ],
           ['Scope and modules', 'Domains and subdomains, each with a curator group responsible for the branch.'],
-          ['Labels, definitions, and synonyms', 'Pages with an owner, description, and synonyms, plus synonyms on metric view measures and dimensions.'],
+          [
+            'Labels, definitions, and synonyms',
+            'Pages with an owner, description, and synonyms, plus synonyms on metric view measures and dimensions.',
+          ],
           ['Calculations', 'Metric view measures, so each KPI has one governed definition.'],
           ['Reuse a published ontology', 'Seed Page definitions, synonyms, and the domain tree from it.'],
-          ['Deprecate, do not delete', 'Certify the Pages and assets you vouch for, and deprecate the ones consumers should stop using.'],
-          ['Run it like code', 'Keep metric views and Genie Agents in bundles under Git, and rerun benchmarks after each change.'],
+          [
+            'Deprecate, do not delete',
+            'Certify the Pages and assets you vouch for, and deprecate the ones consumers should stop using.',
+          ],
+          [
+            'Run it like code',
+            'Keep metric views and Genie Agents in bundles under Git, and rerun benchmarks after each change.',
+          ],
         ],
       },
       links: [
