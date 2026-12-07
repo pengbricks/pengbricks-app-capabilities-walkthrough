@@ -399,7 +399,7 @@ export const guides: readonly Guide[] = [
     category: 'AI Guides',
     difficulty: 2,
     summary:
-      'Combine modeled and learned knowledge, put each kind of meaning in the right governed object, and test how Genie uses the result.',
+      'Learn what ontologies, RDF, and OWL are, then combine modeled and learned knowledge, put each kind of meaning in the right governed object, and test how Genie uses the result.',
     acceptanceCriteria:
       'A business-aligned domain tree has accountable curators, critical concepts have published Pages linked to metric views and trusted assets, and benchmarks show how well Genie interprets representative questions.',
     evidence: [
