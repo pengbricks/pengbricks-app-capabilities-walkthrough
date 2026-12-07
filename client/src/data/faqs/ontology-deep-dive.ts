@@ -4,7 +4,7 @@ export const faqs: Faq[] = [
   {
     question: 'What is the difference between an ontology, RDF, and OWL?',
     answer:
-      'An ontology is the conceptual model: what exists in a domain and how things relate. RDF is the data format that writes facts as subject, predicate, object triples, which together form a graph. OWL is a language built on RDF and RDFS for richer rules, such as disjoint classes, inverse and transitive properties, and cardinality, so a reasoner can infer facts and detect contradictions.',
+      'An ontology is the conceptual model of what exists in a domain and how things relate. RDF is the data format that writes facts as subject, predicate, object triples, which together form a graph. OWL is a language built on RDF and RDFS for richer rules, such as disjoint classes, inverse and transitive properties, and cardinality, so a reasoner can infer facts and detect contradictions.',
     links: [
       { label: 'W3C RDF 1.1 Primer', url: 'https://www.w3.org/TR/rdf11-primer/' },
       { label: 'W3C OWL 2 Primer', url: 'https://www.w3.org/TR/owl2-primer/' },
@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
   {
     question: 'Why does my OWL rule not flag missing data?',
     answer:
-      'OWL assumes an open world: a fact that is not recorded is unknown, not false. A rule that every employee has exactly one department makes a reasoner conclude that an employee with none recorded has an unknown department. Use SHACL shapes when data must pass or fail a check.',
+      'OWL assumes an open world, where a fact that is not recorded is unknown rather than false. A rule that every employee has exactly one department makes a reasoner conclude that an employee with none recorded has an unknown department. Use SHACL shapes when data must pass or fail a check.',
     links: [{ label: 'SHACL', url: 'https://www.w3.org/TR/shacl/' }],
   },
   {
@@ -25,7 +25,7 @@ export const faqs: Faq[] = [
   {
     question: 'What is the difference between a semantic layer and an ontology?',
     answer:
-      'A semantic layer computes: it turns a KPI such as revenue into SQL so every tool returns the same number. An ontology describes: it states what a thing is and how it relates to other things, and with OWL a reasoner can infer new facts. Genie Ontology combines both ideas, with metric views for calculations and Pages and domains for meaning.',
+      'A semantic layer turns a KPI such as revenue into SQL, so every tool returns the same number. An ontology states what a thing is and how it relates to other things, and with OWL a reasoner can infer new facts. Genie Ontology combines both ideas, with metric views for calculations and Pages and domains for meaning.',
     links: [{ label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' }],
   },
   {

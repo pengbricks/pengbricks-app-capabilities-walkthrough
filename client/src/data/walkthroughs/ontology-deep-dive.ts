@@ -2,13 +2,13 @@ import type { Walkthrough } from './types.ts';
 
 export const walkthrough: Walkthrough = {
   slug: 'ontology-deep-dive',
-  area: 'AI Guides',
+  area: 'Semantics & Ontology Guides',
   title: 'Ontologies deep dive: RDF, OWL, and the wider landscape',
   intro:
     'Ontology means different things to a knowledge engineer, a graph database vendor, and a BI team. This guide explains the classic semantic web model of ontologies, RDF, and OWL, how OWL reasoning behaves in practice, the standards and tools around it, and how property graphs, semantic layers, operational ontology platforms, and Genie Ontology compare. Use it to choose the right approach, and read the Databricks Ontology best practices guide for building Genie Ontology itself.',
   businessValue: {
     summary:
-      'Knowing what each kind of ontology is for keeps a team from buying or building the wrong one: a reasoner when it needed governed KPIs, or a semantic layer when it needed to exchange data with partners on a shared vocabulary.',
+      'Knowing what each kind of ontology is for keeps a team from buying or building the wrong one, such as a reasoner when it needed governed KPIs, or a semantic layer when it needed to exchange data with partners on a shared vocabulary.',
     outcomes: [
       {
         title: 'Clear vocabulary in design reviews',
@@ -74,7 +74,7 @@ export const walkthrough: Walkthrough = {
           ],
           [
             'RDFS (RDF Schema)',
-            'Basic modeling on top of RDF: classes, subclasses, and the domain and range of a property. Useful, but limited.',
+            'Basic modeling on top of RDF: classes, subclasses, and the domain and range of a property. It cannot express disjointness or cardinality.',
           ],
           [
             'OWL (Web Ontology Language)',
@@ -153,7 +153,7 @@ ex:isPartOf  a owl:TransitiveProperty .`,
       id: 'reasoning',
       heading: 'How OWL reasoning behaves in practice',
       prose:
-        'OWL was designed for data on the web, where nobody has every fact. That shapes its logic in ways that surprise people who come from databases, and it is the most common reason an OWL project does not deliver the validation the team expected.',
+        'OWL was designed for data on the web, where nobody has every fact. That shapes its logic in ways that surprise people who come from databases, and it is why OWL alone does not validate data the way a database constraint does.',
       points: [
         {
           strong: 'Open world: missing is unknown, not false.',
@@ -195,7 +195,7 @@ ex:isPartOf  a owl:TransitiveProperty .`,
           },
         ],
         recommendation:
-          'Model the vocabulary in RDFS or OWL, keep OWL axioms for the inferences you actually use, and validate data quality with SHACL shapes. Teams that need validation and use OWL alone usually find their checks never fail.',
+          'Model the vocabulary in RDFS or OWL, keep OWL axioms for the inferences you use, and validate data quality with SHACL shapes. With OWL alone, a check for missing data never fails, because the reasoner treats a missing fact as unknown.',
       },
       examples: [
         {
@@ -340,7 +340,7 @@ ex:EmployeeShape a sh:NodeShape ;
       id: 'landscape',
       heading: 'What else exists in the landscape',
       prose:
-        'Vendors use ontology for several different things. Group the market by the problem each category solves, not by the word on the box.',
+        'Vendors use the word ontology for several different things, so group the market by the problem each category solves.',
       table: {
         caption: 'Categories and examples',
         columns: ['Category', 'Examples and what they are for'],
@@ -394,7 +394,7 @@ ex:EmployeeShape a sh:NodeShape ;
         },
         {
           strong: 'Reuse a published ontology before you write one.',
-          text: 'Industry ontologies already encode years of agreement. Borrow their classes, definitions, and synonyms even if you never load them into a triple store.',
+          text: 'Industry ontologies come with definitions that their communities have already reviewed. Borrow their classes, definitions, and synonyms even if you never load them into a triple store.',
         },
       ],
       links: [
@@ -409,8 +409,7 @@ ex:EmployeeShape a sh:NodeShape ;
     {
       id: 'compare',
       heading: 'Compare the approaches',
-      prose:
-        'Each approach does a few things well. Compare them on the job you need done, not on how much of the business they can describe.',
+      prose: 'Each approach does a few jobs well, so compare them on the job you need done.',
       diagram: {
         type: 'matrix',
         title: 'What each approach does natively',
@@ -492,7 +491,7 @@ ex:EmployeeShape a sh:NodeShape ;
       id: 'databricks',
       heading: 'Where each fits on Databricks',
       prose:
-        'Most teams that ask for an ontology want people and agents to agree on business meaning and numbers. Genie Ontology covers that with Unity Catalog objects rather than RDF triples and OWL axioms. Add classic semantic web tools only for the jobs it does not do.',
+        'If the goal is for people and agents to agree on business meaning and numbers, Genie Ontology covers it with Unity Catalog objects rather than RDF triples and OWL axioms. Add classic semantic web tools only for the jobs it does not do.',
       options: {
         caption: 'Ontology options with Databricks',
         rows: [

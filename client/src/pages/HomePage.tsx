@@ -16,6 +16,8 @@ const categoryBlurbs = {
     'Start here: how the lakehouse separates storage and compute, how Unity Catalog names and governs data, and the medallion layers.',
   'CI/CD & Version Control Guides': 'Author, test, version, and promote the same release with automation and approval.',
   'Governance/Monitoring': 'Make runs, lineage, quality, cost, access, and operational ownership observable.',
+  'Semantics & Ontology Guides':
+    'Define business meaning once with domains, Pages, metric views, and certification, and design the ontology that Genie and other agents read.',
   'AI Guides': 'Build governed user and agent experiences with transparent tools, identity, and model routing.',
   'ML Guides': 'Prepare features, train, track, release, serve, and monitor models reproducibly.',
   Ingestion: 'Onboard sources through reusable batch, streaming, quality, and medallion patterns.',

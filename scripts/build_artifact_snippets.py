@@ -176,9 +176,16 @@ def build_downloads() -> dict[str, bytes]:
     }
 
 
-def guide_paths(guide: dict) -> list[str]:
+def content_paths(slug: str) -> list[str]:
+    """The guide's own walkthrough and FAQ files."""
+    return [f"client/src/data/walkthroughs/{slug}.ts", f"client/src/data/faqs/{slug}.ts"]
+
+
+def guide_paths(slug: str, guide: dict) -> list[str]:
     items = guide["code"] + guide.get("highlights", []) + guide.get("walkthroughs", [])
-    return [guide["onePager"], guide["bundle"], *(item["path"] for item in items)]
+    # docs/guides holds every guide's one-pager, so it dates a guide only through its own one-pager.
+    bundle = [] if guide["bundle"] == "docs/guides" else [guide["bundle"]]
+    return [guide["onePager"], *bundle, *(item["path"] for item in items), *content_paths(slug)]
 
 
 def last_updated(paths: list[str]) -> str:
@@ -201,7 +208,13 @@ def last_updated(paths: list[str]) -> str:
 def write_guide_updates() -> None:
     """client/src/data/guideUpdates.json: last updated date per guide, from Git history."""
     index = json.loads(INDEX.read_text(encoding="utf-8"))
-    updates = {slug: last_updated(guide_paths(guide)) for slug, guide in sorted(index["guides"].items())}
+    updates = {slug: last_updated(guide_paths(slug, guide)) for slug, guide in index["guides"].items()}
+    # Guides without an artifacts entry are dated by their walkthrough and FAQ files when they have them.
+    for slug in re.findall(r"slug: '([^']+)'", (ROOT / "client" / "src" / "data" / "guides.ts").read_text(encoding="utf-8")):
+        paths = [path for path in content_paths(slug) if (ROOT / path).exists()]
+        if slug not in updates and paths:
+            updates[slug] = last_updated(paths)
+    updates = dict(sorted(updates.items()))
     updates["*"] = last_updated(["client/src/data/guides.ts"])
     (ROOT / "client" / "src" / "data" / "guideUpdates.json").write_text(json.dumps(updates, indent=2) + "\n", encoding="utf-8")
 

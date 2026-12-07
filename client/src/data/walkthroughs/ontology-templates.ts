@@ -2,7 +2,7 @@ import type { Walkthrough } from './types.ts';
 
 export const walkthrough: Walkthrough = {
   slug: 'ontology-templates',
-  area: 'AI Guides',
+  area: 'Semantics & Ontology Guides',
   title: 'Databricks Ontology examples and templates',
   intro:
     'Copyable templates, worked examples, and reference diagrams for each building block of Genie Ontology: the domain tree, governed tags, Pages, table comments and wikis, metric views, Genie Agent instructions, benchmarks, and certification. Every example uses one Sales domain, so you can see how the pieces connect. Replace the names and keep the structure.',
@@ -20,7 +20,7 @@ export const walkthrough: Walkthrough = {
       },
       {
         title: 'Shorter reviews',
-        body: 'A checklist for each object turns certification into a quick, repeatable review instead of a debate about what good looks like.',
+        body: 'A checklist for each object makes certification a quick, repeatable review, because reviewers check the same items every time.',
       },
     ],
   },
@@ -214,7 +214,7 @@ export const walkthrough: Walkthrough = {
       id: 'domain-tree',
       heading: 'Domain tree example and domain template',
       prose:
-        'Domains sit on governed tags. A subdomain’s tag is its parent’s tag plus its own name, such as sales/retail, and a tree can go five levels deep. Keep it shallow: add a subdomain only when it changes who curates it, who uses it, or how people browse.',
+        'Domains sit on governed tags. A subdomain’s tag is its parent’s tag plus its own name, such as sales/retail, and a tree can go five levels deep. Keep it shallow, and add a subdomain only when it changes who curates it, who uses it, or how people browse.',
       diagram: {
         type: 'flow',
         title: 'Example domain tree',
@@ -400,7 +400,7 @@ resource "databricks_domain" "sales" {
       id: 'tags',
       heading: 'Governed tag starter set',
       prose:
-        'Most organizations need only a few governed tags: domain tags, a sensitivity tag, and the certification system tag. Each governed tag has a policy that lists its allowed values and who can assign it. Tag at the catalog or schema level where you can, because everything inside inherits the tag except columns.',
+        'Start with three kinds of governed tags: domain tags, a sensitivity tag, and the certification system tag. Each governed tag has a policy that lists its allowed values and who can assign it. Tag at the catalog or schema level where you can, because everything inside inherits the tag except columns.',
       diagram: {
         type: 'flow',
         title: 'How a governed tag reaches its uses',
@@ -990,7 +990,7 @@ measures:
       id: 'genie-agent',
       heading: 'Genie Agent instructions and a benchmark set',
       prose:
-        'A curated agent should lean on the metric view and example SQL and keep its text instructions short. Benchmarks are the competency questions for the domain: each one is a question in business words plus the SQL that returns the right answer.',
+        'A curated agent should lean on the metric view and example SQL and keep its text instructions short. Benchmarks are the competency questions for the domain. Each one is a question in business words plus the SQL that returns the right answer.',
       examples: [
         {
           label: 'Text instructions for the Sales analyst agent',

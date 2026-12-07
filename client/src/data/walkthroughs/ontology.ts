@@ -2,7 +2,7 @@ import type { Walkthrough } from './types.ts';
 
 export const walkthrough: Walkthrough = {
   slug: 'ontology',
-  area: 'AI Guides',
+  area: 'Semantics & Ontology Guides',
   title: 'Databricks Ontology best practices',
   intro:
     'Genie Ontology is the governed context layer that helps Genie One, Genie Code, and other agents understand how your organization talks about its data. This guide focuses on the operating model: combine modeled and learned knowledge, put each kind of meaning in the right object, certify the sources that matter, and test real questions before scaling. Use the separate Domains and Subdomains and Pages guides for detailed implementation patterns, and the examples and templates guide for copyable templates, worked examples, and reference diagrams.',
@@ -170,7 +170,7 @@ export const walkthrough: Walkthrough = {
       id: 'platform',
       heading: 'Where Unity Catalog semantics fits, and where each piece is stored',
       prose:
-        'Unity Catalog semantics is the modeled half of Genie Ontology: metric views, domains, Pages, wikis, and certification. Genie Ontology adds learned snippets, external definitions, and curated Genie Agents, and Genie One, Genie Code, and other agents search the result. Each piece is stored in a different place, which matters for residency, encryption keys, and what to keep out of metadata.',
+        'Unity Catalog semantics (metric views, domains, Pages, wikis, and certification) is the modeled knowledge in Genie Ontology. Genie Ontology adds learned snippets, external definitions, and curated Genie Agents, and Genie One, Genie Code, and other agents search the result. Each piece is stored in a different place, which matters for residency, encryption keys, and what to keep out of metadata.',
       diagram: {
         type: 'flow',
         title: 'Genie Ontology platform architecture',

@@ -2,7 +2,7 @@ import type { Walkthrough } from './types.ts';
 
 export const walkthrough: Walkthrough = {
   slug: 'domains-subdomains',
-  area: 'AI Guides',
+  area: 'Semantics & Ontology Guides',
   title: 'Databricks Domains and Subdomains',
   intro:
     'Domains and subdomains organize data and AI assets by business purpose on the Discover page. Curators can nest the hierarchy up to five levels deep, delegate responsibility for a branch, and give consumers a business-facing path to trusted assets without changing the underlying catalog structure.',

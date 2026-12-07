@@ -2,7 +2,7 @@ import type { Walkthrough } from './types.ts';
 
 export const walkthrough: Walkthrough = {
   slug: 'pages',
-  area: 'AI Guides',
+  area: 'Semantics & Ontology Guides',
   title: 'Databricks Pages',
   intro:
     'A Page is a governed, authoritative definition of a business concept such as a term, entity, KPI, or acronym. Pages live in domains and subdomains on the Discover page. Genie One prioritizes a matching Page over learned context and cites it so users can inspect the source. Pages became generally available on November 11, 2026.',

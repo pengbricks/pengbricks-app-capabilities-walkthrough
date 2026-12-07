@@ -2,6 +2,7 @@ export const categories = [
   'Foundations',
   'CI/CD & Version Control Guides',
   'Governance/Monitoring',
+  'Semantics & Ontology Guides',
   'AI Guides',
   'ML Guides',
   'Ingestion',
@@ -366,7 +367,7 @@ export const guides: readonly Guide[] = [
   {
     slug: 'domains-subdomains',
     title: 'Databricks Domains and Subdomains',
-    category: 'AI Guides',
+    category: 'Semantics & Ontology Guides',
     difficulty: 2,
     summary:
       'Organize data and AI assets by business purpose, delegate curation by branch, and publish a domain tree that consumers can browse in Discover.',
@@ -381,7 +382,7 @@ export const guides: readonly Guide[] = [
   {
     slug: 'pages',
     title: 'Databricks Pages',
-    category: 'AI Guides',
+    category: 'Semantics & Ontology Guides',
     difficulty: 2,
     summary:
       'Publish governed definitions of business terms, entities, and acronyms with owners, synonyms, evidence, related assets, and certification.',
@@ -396,7 +397,7 @@ export const guides: readonly Guide[] = [
   {
     slug: 'ontology',
     title: 'Databricks Ontology best practices',
-    category: 'AI Guides',
+    category: 'Semantics & Ontology Guides',
     difficulty: 2,
     summary:
       'Combine modeled and learned knowledge, put each kind of meaning in the right governed object, and test how Genie uses the result.',
@@ -411,7 +412,7 @@ export const guides: readonly Guide[] = [
   {
     slug: 'ontology-templates',
     title: 'Databricks Ontology examples and templates',
-    category: 'AI Guides',
+    category: 'Semantics & Ontology Guides',
     difficulty: 2,
     summary:
       'Copy templates and worked examples for domains, governed tags, Pages, table comments and wikis, metric views, Genie Agent instructions, benchmarks, and certification, with reference diagrams for one domain.',
@@ -426,7 +427,7 @@ export const guides: readonly Guide[] = [
   {
     slug: 'ontology-deep-dive',
     title: 'Ontologies deep dive: RDF, OWL, and the wider landscape',
-    category: 'AI Guides',
+    category: 'Semantics & Ontology Guides',
     difficulty: 2,
     summary:
       'Learn what ontologies, RDF, OWL, and SHACL are, how OWL reasoning behaves, and how triple stores, property graphs, semantic layers, and Genie Ontology compare.',
@@ -441,7 +442,7 @@ export const guides: readonly Guide[] = [
   {
     slug: 'ontology-design',
     title: 'Ontology design best practices',
-    category: 'AI Guides',
+    category: 'Semantics & Ontology Guides',
     difficulty: 3,
     summary:
       'Design an ontology from competency questions, reuse published vocabularies, name and define every term, model with proven patterns, and test and version it like code.',
