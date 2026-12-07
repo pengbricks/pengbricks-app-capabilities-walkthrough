@@ -13,6 +13,7 @@ describe('area deep links', () => {
     expect(areaSlug('CI/CD & Version Control Guides')).toBe('ci-cd-and-version-control');
     expect(areaSlug('Governance/Monitoring')).toBe('governance-monitoring');
     expect(areaSlug('Data Engineering Guides')).toBe('data-engineering');
+    expect(areaSlug('Semantics & Ontology Guides')).toBe('semantics-and-ontology');
     expect(categoryFromSlug('nope')).toBeNull();
   });
 });

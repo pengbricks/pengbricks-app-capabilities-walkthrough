@@ -1,9 +1,9 @@
 {
   "id": "capability-guides",
   "title": "Databricks Capability Atlas",
-  "description": "78 guides rated by difficulty, from Unity Catalog and medallion basics to AI Functions, Genie Agents, SQL Server ingestion with Lakeflow Connect, ML on public data, CI/CD, governance, ingestion, and platform operations, most with reference notebooks and a recorded run.",
+  "description": "78 guides rated by difficulty, from Unity Catalog and medallion basics to AI Functions, Genie Agents, Genie Ontology and ontology design, SQL Server ingestion with Lakeflow Connect, ML on public data, CI/CD, governance, ingestion, and platform operations, most with reference notebooks and a recorded run.",
   "category": "Shared services",
-  "tags": ["Guides", "Reference", "Databricks", "AI Functions"],
+  "tags": ["Guides", "Reference", "Databricks", "AI Functions", "Ontology"],
   "status": "preview",
   "icon": "book-open",
   "appUrl": "/capability-guides/",

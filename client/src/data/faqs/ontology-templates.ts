@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   {
     question: 'How many synonyms should a measure or Page have?',
     answer:
-      'As many as people actually use, which is usually two to five. A metric view field or measure accepts up to 10. Take them from real questions and reports, and give a related but different concept, such as bookings next to net revenue, its own Page.',
+      'Only the ones people use, usually two to five. A metric view field or measure accepts up to 10. Take them from real questions and reports, and give a related but different concept, such as bookings next to net revenue, its own Page.',
     links: [
       {
         label: 'Agent metadata in metric views',

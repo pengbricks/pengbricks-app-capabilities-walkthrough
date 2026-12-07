@@ -34,6 +34,18 @@ describe('guide catalog', () => {
     expect(getGuide('data-ingestion-feature-preparation')?.category).toBe('Ingestion');
   });
 
+  it('groups the semantics and ontology guides in their own area', () => {
+    for (const slug of [
+      'domains-subdomains',
+      'pages',
+      'ontology',
+      'ontology-templates',
+      'ontology-deep-dive',
+      'ontology-design',
+    ])
+      expect(getGuide(slug)?.category, slug).toBe('Semantics & Ontology Guides');
+  });
+
   it('places every guide exactly once on the learning path', () => {
     const onPath = learningPath.flatMap((stage) => stage.slugs);
     expect(new Set(onPath).size, 'duplicates on the path').toBe(onPath.length);

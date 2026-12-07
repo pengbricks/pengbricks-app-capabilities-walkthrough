@@ -2,16 +2,16 @@ import type { Walkthrough } from './types.ts';
 
 export const walkthrough: Walkthrough = {
   slug: 'ontology-design',
-  area: 'AI Guides',
+  area: 'Semantics & Ontology Guides',
   title: 'Ontology design best practices',
   intro:
-    'Most ontology projects that stall do so for design reasons: no agreed scope, terms nobody defined, identifiers that changed, or axioms that inferred the wrong thing. This guide covers the practices that keep an ontology small, correct, and stable: start from competency questions, reuse published vocabularies, name and define every term, model with a few proven rules and patterns, and run the ontology like code. The examples use RDF and OWL in Turtle, and the last section shows how the same practices apply to Genie Ontology.',
+    'This guide covers the design problems that stall ontology projects, such as no agreed scope, terms nobody defined, identifiers that changed, and axioms that infer the wrong thing. It also covers the practices that keep an ontology small, correct, and stable: start from competency questions, reuse published vocabularies, name and define every term, model with a few proven rules and patterns, and run the ontology like code. The examples use RDF and OWL in Turtle, and the last section shows how the same practices apply to Genie Ontology.',
   businessValue: {
     summary:
       'A well-designed ontology stays useful as the business changes. People can find and trust its terms, systems can depend on its identifiers, and each change is tested before it reaches an application or an agent.',
     outcomes: [
       {
-        title: 'Built for the questions that matter',
+        title: 'Scoped by real questions',
         body: 'Competency questions written up front become tests, so the ontology is judged by the questions it answers, not by how many classes it has.',
       },
       {
@@ -185,7 +185,7 @@ export const walkthrough: Walkthrough = {
       id: 'competency-questions',
       heading: 'Turn competency questions into tests',
       prose:
-        'A competency question is a question the ontology must be able to answer, written before the model exists. It keeps the scope honest: a class or property that no question needs is a candidate to leave out. Written as a query with an expected answer, each question becomes a regression test.',
+        'A competency question is a question the ontology must be able to answer, written before the model exists. It keeps the scope honest, because a class or property that no question needs is a candidate to leave out. Written as a query with an expected answer, each question becomes a regression test.',
       points: [
         {
           strong: 'Use the experts’ words.',
@@ -277,7 +277,7 @@ SELECT ?employee ?project WHERE {
       id: 'naming',
       heading: 'Name, label, and define every term',
       prose:
-        'Names and definitions are what people read, so they decide whether an ontology is used. Keep the identifier, the human label, and the definition as separate pieces of metadata on every term.',
+        'People judge an ontology by its names and definitions, so keep the identifier, the human label, and the definition as separate pieces of metadata on every term.',
       points: [
         {
           strong: 'Pick one naming convention.',
@@ -289,7 +289,7 @@ SELECT ?employee ?project WHERE {
         },
         {
           strong: 'Define with genus and differentia.',
-          text: 'Name the parent class, then what sets this class apart: an Employee is a Person who has an employment contract with the organization. Avoid circular definitions such as an employee is someone who is employed.',
+          text: 'Name the parent class, then what sets this class apart. For example, an Employee is a Person who has an employment contract with the organization. Avoid circular definitions such as an employee is someone who is employed.',
         },
         {
           strong: 'One concept per class.',
@@ -348,11 +348,11 @@ ex:Employee a owl:Class ;
       id: 'modeling',
       heading: 'Modeling rules that prevent the common mistakes',
       prose:
-        'A few rules catch most modeling errors. Several follow from how OWL reasons: axioms are used to infer facts, not to check them.',
+        'A few rules catch most modeling errors. Several of them exist because an OWL reasoner uses axioms to infer new facts and does not check data against them.',
       points: [
         {
           strong: 'Test every subclass with every.',
-          text: 'Every Manager is an Employee, so Manager is a subclass of Employee. Every Wheel is a Car is false: a wheel is part of a car, so use a part-whole property, not rdfs:subClassOf.',
+          text: 'Every Manager is an Employee, so Manager is a subclass of Employee. Every Wheel is a Car is false, because a wheel is part of a car. Use a part-whole property instead of rdfs:subClassOf.',
         },
         {
           strong: 'Keep instances out of the class tree.',
@@ -533,7 +533,7 @@ ex:ClassMetadataShape a sh:NodeShape ;
       id: 'governance',
       heading: 'Govern it like a product',
       prose:
-        'An ontology without owners drifts: definitions go stale and teams add near-duplicate terms. Give it the same ownership and release discipline as a shared data product.',
+        'Without owners, an ontology drifts. Definitions go stale, and teams add near-duplicate terms. Give it the same ownership and release discipline as a shared data product.',
       points: [
         {
           strong: 'Name an owner per module.',

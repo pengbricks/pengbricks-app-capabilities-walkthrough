@@ -96,8 +96,14 @@ export const learningPath: readonly LearningStage[] = [
     ],
   },
   {
+    title: 'Semantics and ontology',
+    summary:
+      'Define business meaning once with domains, Pages, and metric views, then design the ontology Genie reads.',
+    slugs: ['domains-subdomains', 'pages', 'ontology', 'ontology-templates', 'ontology-deep-dive', 'ontology-design'],
+  },
+  {
     title: 'AI on your data',
-    summary: 'AI Functions in SQL, then Genie Agents and the semantics that make their answers right.',
+    summary: 'AI Functions in SQL, then Genie Agents built on the semantics from the previous stage.',
     slugs: [
       'genie-code',
       'ai-functions',
@@ -105,12 +111,6 @@ export const learningPath: readonly LearningStage[] = [
       'document-processing',
       'genie-agents',
       'genie-external-ai',
-      'domains-subdomains',
-      'pages',
-      'ontology',
-      'ontology-templates',
-      'ontology-deep-dive',
-      'ontology-design',
       'user-experience',
     ],
   },
