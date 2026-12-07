@@ -244,7 +244,7 @@ export const walkthrough: Walkthrough = {
       ],
       links: [
         { label: 'Pages', url: 'https://docs.databricks.com/aws/en/uc-semantics/pages' },
-        { label: 'Pages REST API', url: 'https://docs.databricks.com/api/workspace/knowledge/pages' },
+        { label: 'Pages REST API', url: 'https://docs.databricks.com/api/knowledge/v1/page' },
         {
           label: 'Certify or deprecate assets',
           url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data',

@@ -37,6 +37,6 @@ export const faqs: Faq[] = [
     question: 'Can I manage Pages as code?',
     answer:
       'The REST API supports create, list, get, update, and delete operations. Create drafts, use explicit update masks, supply request IDs for retry safety, require review before publication, and read the deployed Page back after every change.',
-    links: [{ label: 'Pages REST API', url: 'https://docs.databricks.com/api/workspace/knowledge/pages' }],
+    links: [{ label: 'Pages REST API', url: 'https://docs.databricks.com/api/knowledge/v1/page' }],
   },
 ];

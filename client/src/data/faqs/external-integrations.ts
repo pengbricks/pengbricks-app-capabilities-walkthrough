@@ -28,7 +28,7 @@ export const faqs: Faq[] = [
     question: 'Why not point an app straight at a SQL warehouse for single-row reads and writes?',
     answer:
       'Analytical engines are the wrong back end for an app that reads and writes single rows with low latency. Use Lakebase, managed Postgres, as the operational database. Synced tables copy Unity Catalog data into it so the app reads curated data without querying the warehouse on each request.',
-    links: [{ label: 'Lakebase Postgres', url: 'https://docs.databricks.com/aws/en/oltp/' }],
+    links: [{ label: 'Lakebase Postgres', url: 'https://docs.databricks.com/aws/en/oltp/projects' }],
   },
   {
     question: 'How do other engines read Databricks tables?',

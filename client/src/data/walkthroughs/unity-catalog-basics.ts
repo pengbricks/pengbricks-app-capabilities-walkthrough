@@ -330,7 +330,7 @@ SHOW GRANTS \`analysts\` ON SCHEMA prod.sales;`,
         },
         {
           label: 'Limit catalog access to specific workspaces',
-          url: 'https://docs.databricks.com/aws/en/catalogs/binding',
+          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/workspace-catalog-binding',
         },
         { label: 'System tables', url: 'https://docs.databricks.com/aws/en/admin/system-tables/' },
       ],

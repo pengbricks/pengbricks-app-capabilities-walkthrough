@@ -33,6 +33,6 @@ export const faqs: Faq[] = [
     question: 'How do these practices apply to Genie Ontology?',
     answer:
       'Competency questions become Genie benchmarks, modules become domains and subdomains with curator groups, definitions and synonyms live in Pages and metric views, calculations live in metric view measures, and retirement uses certification and deprecation.',
-    links: [{ label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie/benchmarks' }],
+    links: [{ label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie-agents/monitor' }],
   },
 ];

@@ -8,7 +8,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Run a parameterized job task in a loop (for_each)',
-        url: 'https://docs.databricks.com/aws/en/jobs/for-each',
+        url: 'https://docs.databricks.com/aws/en/jobs/tasks/for-each',
       },
     ],
   },

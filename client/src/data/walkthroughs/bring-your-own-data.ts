@@ -88,7 +88,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Work with files in Unity Catalog volumes',
-          url: 'https://docs.databricks.com/aws/en/ingestion/file-upload/',
+          url: 'https://docs.databricks.com/aws/en/volumes/volume-files',
         },
         {
           label: 'Databricks Excel Add-in',

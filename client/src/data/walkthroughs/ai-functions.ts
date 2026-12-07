@@ -590,7 +590,7 @@ WHERE churned IS NULL;`,
           label: 'Provisioned throughput endpoints',
           url: 'https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis',
         },
-        { label: 'External models', url: 'https://docs.databricks.com/aws/en/generative-ai/external-models/' },
+        { label: 'External models', url: 'https://docs.databricks.com/aws/en/machine-learning/foundation-models/external-models' },
       ],
     },
     {

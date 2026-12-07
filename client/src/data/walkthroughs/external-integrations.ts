@@ -296,7 +296,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Lakebase Postgres',
-          url: 'https://docs.databricks.com/aws/en/oltp/',
+          url: 'https://docs.databricks.com/aws/en/oltp/projects',
         },
       ],
     },

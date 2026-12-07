@@ -211,12 +211,12 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Test and monitor a Genie Agent',
-          url: 'https://docs.databricks.com/aws/en/genie/benchmarks',
+          url: 'https://docs.databricks.com/aws/en/genie-agents/monitor',
           note: 'Benchmarks, chat and agent mode, and response feedback.',
         },
         {
           label: 'Genie Conversation API',
-          url: 'https://docs.databricks.com/aws/en/genie/conversation-api',
+          url: 'https://docs.databricks.com/aws/en/genie-agents/conversation-api',
         },
       ],
     },
@@ -351,7 +351,7 @@ export const walkthrough: Walkthrough = {
         { label: 'Genie Agents API', url: 'https://docs.databricks.com/aws/en/genie-agents/conversation-api' },
         {
           label: 'Databricks-provided MCP servers',
-          url: 'https://docs.databricks.com/aws/en/agents/mcp-tools/managed-mcp',
+          url: 'https://docs.databricks.com/aws/en/agents/mcp-tools/built-in-mcp-services',
         },
       ],
     },

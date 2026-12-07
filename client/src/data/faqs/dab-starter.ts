@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Bundles in the workspace',
-        url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/workspace-bundles',
+        url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/workspace',
       },
     ],
   },

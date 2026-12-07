@@ -136,7 +136,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Share dashboards',
-          url: 'https://docs.databricks.com/aws/en/dashboards/share/',
+          url: 'https://docs.databricks.com/aws/en/dashboards/share/share',
         },
       ],
     },
@@ -214,7 +214,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Work with files in Unity Catalog volumes',
-          url: 'https://docs.databricks.com/aws/en/ingestion/file-upload/',
+          url: 'https://docs.databricks.com/aws/en/volumes/volume-files',
           note: 'Write files to a volume and grant access.',
         },
       ],

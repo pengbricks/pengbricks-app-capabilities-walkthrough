@@ -233,7 +233,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Run a parameterized task in a loop',
-          url: 'https://docs.databricks.com/aws/en/jobs/for-each',
+          url: 'https://docs.databricks.com/aws/en/jobs/tasks/for-each',
         },
       ],
     },

@@ -461,7 +461,7 @@ export const walkthrough: Walkthrough = {
           label: 'Use Databricks data in Microsoft Copilot Studio',
           url: 'https://docs.databricks.com/aws/en/integrations/msft-power-platform/copilot-studio',
         },
-        { label: 'Microsoft privacy statement', url: 'https://privacy.microsoft.com/en-us/privacystatement' },
+        { label: 'Microsoft privacy statement', url: 'https://www.microsoft.com/en-us/privacy/privacystatement' },
       ],
     },
     {

@@ -8,7 +8,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Unity Catalog metric views',
-        url: 'https://docs.databricks.com/aws/en/metric-views/',
+        url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views',
       },
     ],
   },
@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
     question: 'Can Power BI or Tableau use a metric view?',
     answer:
       'Yes. Power BI and Tableau can query metric views, so a report outside Databricks shares the definition. Metric views are queried with MEASURE(), and BI tools read them over OAuth.',
-    links: [{ label: 'Create a metric view', url: 'https://docs.databricks.com/aws/en/metric-views/create' }],
+    links: [{ label: 'Create a metric view', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views/create' }],
   },
   {
     question: 'Do dashboard viewers need access to the underlying tables?',
@@ -36,7 +36,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Visualizations in notebooks and the SQL editor',
-        url: 'https://docs.databricks.com/aws/en/notebooks/visualizations/',
+        url: 'https://docs.databricks.com/aws/en/visualizations',
       },
     ],
   },

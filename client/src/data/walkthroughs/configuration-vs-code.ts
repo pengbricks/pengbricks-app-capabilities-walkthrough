@@ -224,11 +224,11 @@ export const walkthrough: Walkthrough = {
         { label: 'AUTO CDC', url: 'https://docs.databricks.com/aws/en/ldp/cdc' },
         {
           label: 'Run a parameterized job task in a loop (for_each)',
-          url: 'https://docs.databricks.com/aws/en/jobs/for-each',
+          url: 'https://docs.databricks.com/aws/en/jobs/tasks/for-each',
         },
         {
           label: 'Load and process data incrementally with flows',
-          url: 'https://docs.databricks.com/aws/en/ldp/flows',
+          url: 'https://docs.databricks.com/aws/en/ldp/concepts/flows',
         },
       ],
     },

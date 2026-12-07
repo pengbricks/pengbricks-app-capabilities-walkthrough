@@ -225,7 +225,7 @@ WHERE grantee LIKE '%@%';`,
         },
         {
           label: 'Unity Catalog privileges',
-          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges',
+          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference',
         },
         {
           label: 'ABAC policies',

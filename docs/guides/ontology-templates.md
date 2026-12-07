@@ -27,4 +27,4 @@ Copyable templates and worked examples for each building block of Genie Ontology
 - [Pages](https://docs.databricks.com/aws/en/uc-semantics/pages)
 - [Domains and subdomains](https://docs.databricks.com/aws/en/uc-semantics/domains)
 - [Governed tags](https://docs.databricks.com/aws/en/admin/governed-tags)
-- [Agent metadata in metric views](https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata)
+- [Agent metadata in metric views](https://docs.databricks.com/aws/en/uc-semantics/agent-metadata)

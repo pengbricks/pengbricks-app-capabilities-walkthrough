@@ -695,7 +695,7 @@ Strong: Column comments in Unity Catalog, plus synonyms in the metric view.`,
           label: 'Curate an effective Genie Agent',
           url: 'https://docs.databricks.com/aws/en/genie-agents/best-practices',
         },
-        { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+        { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
       ],
     },
     {

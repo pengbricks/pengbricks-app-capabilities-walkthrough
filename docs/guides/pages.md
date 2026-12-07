@@ -28,5 +28,5 @@ The Pages REST API supports lifecycle management. Create drafts, use explicit up
 ## Documentation
 
 - [Pages](https://docs.databricks.com/aws/en/uc-semantics/pages)
-- [Pages REST API](https://docs.databricks.com/api/workspace/knowledge/pages)
+- [Pages REST API](https://docs.databricks.com/api/knowledge/v1/page)
 - [Certify or deprecate assets](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)

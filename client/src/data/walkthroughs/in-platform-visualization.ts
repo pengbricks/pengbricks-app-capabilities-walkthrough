@@ -106,11 +106,11 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Unity Catalog metric views',
-          url: 'https://docs.databricks.com/aws/en/metric-views/',
+          url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views',
         },
         {
           label: 'Create a metric view',
-          url: 'https://docs.databricks.com/aws/en/metric-views/create',
+          url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views/create',
         },
         {
           label: 'Views',
@@ -253,7 +253,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Visualizations in notebooks and the SQL editor',
-          url: 'https://docs.databricks.com/aws/en/notebooks/visualizations/',
+          url: 'https://docs.databricks.com/aws/en/visualizations',
           note: 'Built-in charts and custom figures.',
         },
       ],
@@ -298,7 +298,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Visualizations in notebooks and the SQL editor',
-          url: 'https://docs.databricks.com/aws/en/notebooks/visualizations/',
+          url: 'https://docs.databricks.com/aws/en/visualizations',
         },
       ],
     },

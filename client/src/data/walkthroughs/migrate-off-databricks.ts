@@ -255,7 +255,7 @@ export const walkthrough: Walkthrough = {
         { label: 'Unity Catalog OSS', url: 'https://www.unitycatalog.io/' },
         {
           label: 'Delta Lake feature compatibility',
-          url: 'https://docs.databricks.com/aws/en/delta/feature-compatibility',
+          url: 'https://docs.databricks.com/aws/en/tables/features/feature-compatibility',
         },
       ],
     },
@@ -479,11 +479,11 @@ export const walkthrough: Walkthrough = {
         },
       ],
       links: [
-        { label: 'Read Delta tables with Iceberg clients', url: 'https://docs.databricks.com/aws/en/delta/uniform' },
-        { label: 'Deletion vectors', url: 'https://docs.databricks.com/aws/en/delta/deletion-vectors' },
+        { label: 'Read Delta tables with Iceberg clients', url: 'https://docs.databricks.com/aws/en/delta/iceberg-reads' },
+        { label: 'Deletion vectors', url: 'https://docs.databricks.com/aws/en/tables/features/deletion-vectors' },
         {
           label: 'Delta Lake feature compatibility',
-          url: 'https://docs.databricks.com/aws/en/delta/feature-compatibility',
+          url: 'https://docs.databricks.com/aws/en/tables/features/feature-compatibility',
         },
       ],
     },
@@ -586,7 +586,7 @@ REORG TABLE prod.sales.orders APPLY (PURGE);`,
       ],
       links: [
         { label: 'CLONE', url: 'https://docs.databricks.com/aws/en/sql/language-manual/delta-clone' },
-        { label: 'Deletion vectors', url: 'https://docs.databricks.com/aws/en/delta/deletion-vectors' },
+        { label: 'Deletion vectors', url: 'https://docs.databricks.com/aws/en/tables/features/deletion-vectors' },
       ],
     },
     {

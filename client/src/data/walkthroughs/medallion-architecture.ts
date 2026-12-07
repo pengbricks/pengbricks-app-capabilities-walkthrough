@@ -612,10 +612,10 @@ STORED AS SCD TYPE 1;`,
           'Use a materialized view for the heavy aggregates that dashboards read, and add a metric view on top when several tools need one definition of a measure. Use a plain view only for cheap logic that must be live.',
       },
       links: [
-        { label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/delta/clustering' },
-        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/materialized-views' },
+        { label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/tables/clustering' },
+        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/concepts/materialized-views' },
         { label: 'Views', url: 'https://docs.databricks.com/aws/en/views/' },
-        { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+        { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
       ],
     },
     {

@@ -40,7 +40,7 @@
         },
         {
           "label": "Pages REST API",
-          "url": "https://docs.databricks.com/api/workspace/knowledge/pages"
+          "url": "https://docs.databricks.com/api/knowledge/v1/page"
         },
         {
           "label": "Certify or deprecate assets",
@@ -102,7 +102,7 @@
         },
         {
           "label": "Lakeflow Jobs: for each task",
-          "url": "https://docs.databricks.com/aws/en/jobs/for-each"
+          "url": "https://docs.databricks.com/aws/en/jobs/tasks/for-each"
         },
         {
           "label": "Delta MERGE INTO",
@@ -296,7 +296,7 @@
         },
         {
           "label": "Lakeflow Jobs: for each task",
-          "url": "https://docs.databricks.com/aws/en/jobs/for-each"
+          "url": "https://docs.databricks.com/aws/en/jobs/tasks/for-each"
         },
         {
           "label": "Pipeline parameters",
@@ -427,7 +427,7 @@
         },
         {
           "label": "Streaming tables",
-          "url": "https://docs.databricks.com/aws/en/ldp/streaming-tables"
+          "url": "https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables"
         }
       ],
       "highlights": [
@@ -859,13 +859,13 @@
           "label": "Python",
           "url": "https://marketplace.visualstudio.com/items?itemName=ms-python.python",
           "description": "Local debugger, test explorer for pytest, and interpreter selection for Databricks Connect.",
-          "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/vscode-ext/dev-tasks/databricks-connect"
+          "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/vscode-ext/databricks-connect"
         },
         {
           "label": "Jupyter",
           "url": "https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter",
           "description": "Run notebook cells locally against Databricks through Databricks Connect.",
-          "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/vscode-ext/dev-tasks/notebooks"
+          "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/vscode-ext/notebooks"
         },
         {
           "label": "YAML (Red Hat)",
@@ -875,7 +875,7 @@
         },
         {
           "label": "Databricks Connect in PyCharm",
-          "url": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/python/pycharm",
+          "url": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/python/tutorial-cluster",
           "description": "The same local run and debug loop for JetBrains users.",
           "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/python/"
         },
@@ -1552,15 +1552,15 @@
       "docs": [
         {
           "label": "Unity Catalog tags",
-          "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+          "url": "https://docs.databricks.com/aws/en/database-objects/tags"
         },
         {
           "label": "Delta table history",
-          "url": "https://docs.databricks.com/aws/en/delta/history"
+          "url": "https://docs.databricks.com/aws/en/tables/history"
         },
         {
           "label": "Delta schema evolution",
-          "url": "https://docs.databricks.com/aws/en/delta/update-schema"
+          "url": "https://docs.databricks.com/aws/en/tables/update-schema"
         },
         {
           "label": "Job notifications",
@@ -2269,7 +2269,7 @@
         },
         {
           "label": "Flows",
-          "url": "https://docs.databricks.com/aws/en/ldp/flows"
+          "url": "https://docs.databricks.com/aws/en/ldp/concepts/flows"
         },
         {
           "label": "read_files",
@@ -2277,7 +2277,7 @@
         },
         {
           "label": "Auto Loader schema",
-          "url": "https://docs.databricks.com/aws/en/ingestion/auto-loader/schema"
+          "url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
         }
       ],
       "highlights": [
@@ -2721,15 +2721,15 @@
         },
         {
           "label": "Incremental refresh for materialized views",
-          "url": "https://docs.databricks.com/aws/en/optimizations/incremental-refresh"
+          "url": "https://docs.databricks.com/aws/en/ldp/incremental-refresh"
         },
         {
           "label": "Delta change data feed",
-          "url": "https://docs.databricks.com/aws/en/delta/delta-change-data-feed"
+          "url": "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
         },
         {
           "label": "Row tracking",
-          "url": "https://docs.databricks.com/aws/en/delta/row-tracking"
+          "url": "https://docs.databricks.com/aws/en/tables/features/row-tracking"
         },
         {
           "label": "Auto Loader file detection modes",
@@ -2945,11 +2945,11 @@
         },
         {
           "label": "Volumes",
-          "url": "https://docs.databricks.com/aws/en/connect/unity-catalog/volumes"
+          "url": "https://docs.databricks.com/aws/en/volumes"
         },
         {
           "label": "Table history",
-          "url": "https://docs.databricks.com/aws/en/delta/history"
+          "url": "https://docs.databricks.com/aws/en/tables/history"
         }
       ],
       "highlights": [
@@ -3079,7 +3079,7 @@
         },
         {
           "label": "Conditional tasks",
-          "url": "https://docs.databricks.com/aws/en/jobs/conditional-tasks"
+          "url": "https://docs.databricks.com/aws/en/jobs/run-if"
         },
         {
           "label": "Task values",
@@ -3209,11 +3209,11 @@
         },
         {
           "label": "Data profiling",
-          "url": "https://docs.databricks.com/aws/en/data-quality-monitoring/data-profiling/"
+          "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling"
         },
         {
           "label": "Type widening",
-          "url": "https://docs.databricks.com/aws/en/delta/type-widening"
+          "url": "https://docs.databricks.com/aws/en/tables/features/type-widening"
         }
       ],
       "highlights": [
@@ -3441,11 +3441,11 @@
       "docs": [
         {
           "label": "File upload",
-          "url": "https://docs.databricks.com/aws/en/ingestion/file-upload/"
+          "url": "https://docs.databricks.com/aws/en/volumes/volume-files"
         },
         {
           "label": "Upload to a volume",
-          "url": "https://docs.databricks.com/aws/en/ingestion/file-upload/upload-to-volume"
+          "url": "https://docs.databricks.com/aws/en/volumes/volume-files"
         },
         {
           "label": "Volumes",
@@ -3745,7 +3745,7 @@
       "docs": [
         {
           "label": "Schedule and subscribe",
-          "url": "https://docs.databricks.com/aws/en/dashboards/schedule-subscribe"
+          "url": "https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe"
         },
         {
           "label": "Manage dashboards",
@@ -3876,7 +3876,7 @@
       "docs": [
         {
           "label": "Notebook visualizations",
-          "url": "https://docs.databricks.com/aws/en/notebooks/visualizations/"
+          "url": "https://docs.databricks.com/aws/en/visualizations"
         },
         {
           "label": "Create a dashboard",
@@ -4454,7 +4454,7 @@
         },
         {
           "label": "Warehouses API: create",
-          "url": "https://docs.databricks.com/api/workspace/warehouses/create"
+          "url": "https://docs.databricks.com/api/warehouses/v1/create-warehouse"
         }
       ],
       "highlights": [
@@ -4726,7 +4726,7 @@
         },
         {
           "label": "Table history",
-          "url": "https://docs.databricks.com/aws/en/delta/history"
+          "url": "https://docs.databricks.com/aws/en/tables/history"
         },
         {
           "label": "Constraints",
@@ -5000,7 +5000,7 @@
         },
         {
           "label": "Table history",
-          "url": "https://docs.databricks.com/aws/en/delta/history"
+          "url": "https://docs.databricks.com/aws/en/tables/history"
         },
         {
           "label": "Model lifecycle in UC",
@@ -5138,11 +5138,11 @@
         },
         {
           "label": "Data quality monitoring",
-          "url": "https://docs.databricks.com/aws/en/data-quality-monitoring/"
+          "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring"
         },
         {
           "label": "If/else tasks",
-          "url": "https://docs.databricks.com/aws/en/jobs/if-else"
+          "url": "https://docs.databricks.com/aws/en/jobs/tasks/if-else"
         },
         {
           "label": "Model lifecycle in UC",
@@ -5403,19 +5403,19 @@
       "docs": [
         {
           "label": "Genie Conversation API",
-          "url": "https://docs.databricks.com/aws/en/genie/conversation-api"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/conversation-api"
         },
         {
           "label": "Metric views",
-          "url": "https://docs.databricks.com/aws/en/metric-views/"
+          "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views"
         },
         {
           "label": "Set up Genie",
-          "url": "https://docs.databricks.com/aws/en/genie/set-up"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/set-up"
         },
         {
           "label": "Genie best practices",
-          "url": "https://docs.databricks.com/aws/en/genie/best-practices"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/best-practices"
         },
         {
           "label": "Genie Ontology",
@@ -5545,19 +5545,19 @@
       "docs": [
         {
           "label": "Genie Conversation API",
-          "url": "https://docs.databricks.com/aws/en/genie/conversation-api"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/conversation-api"
         },
         {
           "label": "Metric views",
-          "url": "https://docs.databricks.com/aws/en/metric-views/"
+          "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views"
         },
         {
           "label": "Set up Genie",
-          "url": "https://docs.databricks.com/aws/en/genie/set-up"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/set-up"
         },
         {
           "label": "Genie best practices",
-          "url": "https://docs.databricks.com/aws/en/genie/best-practices"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/best-practices"
         }
       ],
       "highlights": [
@@ -5822,19 +5822,19 @@
       "docs": [
         {
           "label": "OpenSharing",
-          "url": "https://docs.databricks.com/aws/en/delta-sharing/"
+          "url": "https://docs.databricks.com/aws/en/opensharing"
         },
         {
           "label": "Create a share",
-          "url": "https://docs.databricks.com/aws/en/delta-sharing/create-share"
+          "url": "https://docs.databricks.com/aws/en/opensharing/create-share"
         },
         {
           "label": "Read shared data",
-          "url": "https://docs.databricks.com/aws/en/delta-sharing/read-data-open"
+          "url": "https://docs.databricks.com/aws/en/opensharing/read-data-open"
         },
         {
           "label": "Sharing audit logs",
-          "url": "https://docs.databricks.com/aws/en/delta-sharing/audit-logs"
+          "url": "https://docs.databricks.com/aws/en/opensharing/audit-logs"
         }
       ],
       "highlights": [
@@ -6007,7 +6007,7 @@
         },
         {
           "label": "Table history",
-          "url": "https://docs.databricks.com/aws/en/delta/history"
+          "url": "https://docs.databricks.com/aws/en/tables/history"
         },
         {
           "label": "Audit log system table",
@@ -6135,7 +6135,7 @@
         },
         {
           "label": "Read Delta tables with Iceberg clients",
-          "url": "https://docs.databricks.com/aws/en/delta/uniform"
+          "url": "https://docs.databricks.com/aws/en/delta/iceberg-reads"
         },
         {
           "label": "Parquet files",
@@ -6300,7 +6300,7 @@
         },
         {
           "label": "Lakebase Postgres",
-          "url": "https://docs.databricks.com/aws/en/oltp/"
+          "url": "https://docs.databricks.com/aws/en/oltp/projects"
         }
       ],
       "highlights": [
@@ -6520,7 +6520,7 @@
         },
         {
           "label": "Parameter value references",
-          "url": "https://docs.databricks.com/aws/en/jobs/parameter-value-references"
+          "url": "https://docs.databricks.com/aws/en/jobs/dynamic-value-references"
         },
         {
           "label": "Jobs system tables",
@@ -7702,7 +7702,7 @@
         },
         {
           "label": "What are catalogs?",
-          "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/create-catalogs"
+          "url": "https://docs.databricks.com/aws/en/catalogs"
         },
         {
           "label": "Workspace-catalog binding",
@@ -7714,11 +7714,11 @@
         },
         {
           "label": "External locations",
-          "url": "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations"
+          "url": "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage#external-locations"
         },
         {
           "label": "Storage credentials",
-          "url": "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/storage-credentials"
+          "url": "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage#storage-credentials"
         },
         {
           "label": "Privileges and ownership",
@@ -7742,7 +7742,7 @@
         },
         {
           "label": "Delta Sharing",
-          "url": "https://docs.databricks.com/aws/en/delta-sharing/"
+          "url": "https://docs.databricks.com/aws/en/opensharing"
         },
         {
           "label": "Serverless usage policies",
@@ -8190,7 +8190,7 @@
         },
         {
           "label": "Metric views",
-          "url": "https://docs.databricks.com/aws/en/metric-views/"
+          "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views"
         },
         {
           "label": "Pages",
@@ -8461,7 +8461,7 @@
         },
         {
           "label": "AI/BI dashboard visualization types",
-          "url": "https://docs.databricks.com/aws/en/dashboards/visualization-types"
+          "url": "https://docs.databricks.com/aws/en/dashboards/manage/visualizations/types"
         },
         {
           "label": "Row filters and column masks",
@@ -8673,7 +8673,7 @@
       "docs": [
         {
           "label": "Governed tags",
-          "url": "https://docs.databricks.com/aws/en/admin/tag-policies/"
+          "url": "https://docs.databricks.com/aws/en/admin/governed-tags"
         },
         {
           "label": "Attribute-based access control",
@@ -9285,7 +9285,7 @@
       "docs": [
         {
           "label": "Read Delta tables with Iceberg clients",
-          "url": "https://docs.databricks.com/aws/en/delta/uniform"
+          "url": "https://docs.databricks.com/aws/en/delta/iceberg-reads"
         },
         {
           "label": "Access Databricks tables from Iceberg clients",
@@ -9301,7 +9301,7 @@
         },
         {
           "label": "Delta Lake feature compatibility",
-          "url": "https://docs.databricks.com/aws/en/delta/feature-compatibility"
+          "url": "https://docs.databricks.com/aws/en/tables/features/feature-compatibility"
         },
         {
           "label": "Unity Catalog managed tables",
@@ -9708,7 +9708,7 @@
         },
         {
           "label": "Distributed training on AI Runtime",
-          "url": "https://docs.databricks.com/aws/en/machine-learning/ai-runtime/distributed-training"
+          "url": "https://docs.databricks.com/aws/en/machine-learning/ai-runtime/connecting/distributed-training"
         },
         {
           "label": "Load data on AI Runtime",
@@ -10138,7 +10138,7 @@
         },
         {
           "label": "Test and monitor a Genie Agent",
-          "url": "https://docs.databricks.com/aws/en/genie/benchmarks"
+          "url": "https://docs.databricks.com/aws/en/genie-agents/monitor"
         }
       ]
     },
@@ -10162,7 +10162,7 @@
         },
         {
           "label": "Agent metadata in metric views",
-          "url": "https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata"
+          "url": "https://docs.databricks.com/aws/en/uc-semantics/agent-metadata"
         }
       ]
     }

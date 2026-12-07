@@ -8,7 +8,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Read Delta tables with Iceberg clients',
-        url: 'https://docs.databricks.com/aws/en/delta/uniform',
+        url: 'https://docs.databricks.com/aws/en/delta/iceberg-reads',
       },
     ],
   },
@@ -37,7 +37,7 @@ export const faqs: Faq[] = [
     question: 'Should I partition new tables?',
     answer:
       'No. Databricks recommends liquid clustering for all new tables. Use explicit CLUSTER BY keys when you know the filter columns and CLUSTER BY AUTO when you do not. Keep partitioning only for compatibility with outside tools.',
-    links: [{ label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/delta/clustering' }],
+    links: [{ label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/tables/clustering' }],
   },
   {
     question: 'Does CLUSTER BY AUTO have requirements?',
@@ -54,6 +54,6 @@ export const faqs: Faq[] = [
     question: 'How far back can time travel go?',
     answer:
       'Only as far as VACUUM allows. VACUUM removes data files older than the retention threshold, 7 days by default. Match retention to your recovery and audit needs, and keep it long enough for readers and streams.',
-    links: [{ label: 'VACUUM', url: 'https://docs.databricks.com/aws/en/delta/vacuum' }],
+    links: [{ label: 'VACUUM', url: 'https://docs.databricks.com/aws/en/tables/operations/vacuum' }],
   },
 ];

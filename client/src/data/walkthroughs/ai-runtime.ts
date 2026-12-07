@@ -420,7 +420,7 @@ ray_init()`,
       links: [
         {
           label: 'Distributed training',
-          url: 'https://docs.databricks.com/aws/en/machine-learning/ai-runtime/distributed-training',
+          url: 'https://docs.databricks.com/aws/en/machine-learning/ai-runtime/connecting/distributed-training',
         },
         {
           label: 'Ray on AI Runtime',

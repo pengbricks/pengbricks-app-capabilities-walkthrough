@@ -186,7 +186,7 @@ export const walkthrough: Walkthrough = {
           { kind: 'dashed', label: 'Federation path' },
         ],
       },
-      links: [{ label: 'What is OpenSharing?', url: 'https://docs.databricks.com/aws/en/delta-sharing/' }],
+      links: [{ label: 'What is OpenSharing?', url: 'https://docs.databricks.com/aws/en/opensharing' }],
     },
     {
       id: 'recipients',
@@ -270,14 +270,14 @@ export const walkthrough: Walkthrough = {
           'Default to Databricks-to-Databricks whenever the consumer has Unity Catalog. Use an open recipient for everyone else.',
       },
       links: [
-        { label: 'What is OpenSharing?', url: 'https://docs.databricks.com/aws/en/delta-sharing/' },
+        { label: 'What is OpenSharing?', url: 'https://docs.databricks.com/aws/en/opensharing' },
         {
           label: 'Databricks-to-Databricks protocol',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/share-data-databricks',
+          url: 'https://docs.databricks.com/aws/en/opensharing/share-data-databricks',
         },
         {
           label: 'Databricks-to-Open protocol',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/share-data-open',
+          url: 'https://docs.databricks.com/aws/en/opensharing/share-data-open',
         },
       ],
     },
@@ -372,10 +372,10 @@ GRANT SELECT ON SHARE partner_orders TO RECIPIENT partner_acme;`,
         ],
       },
       links: [
-        { label: 'Create shares', url: 'https://docs.databricks.com/aws/en/delta-sharing/create-share' },
+        { label: 'Create shares', url: 'https://docs.databricks.com/aws/en/opensharing/create-share' },
         {
           label: 'Access shared data as a recipient',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/recipient',
+          url: 'https://docs.databricks.com/aws/en/opensharing/recipient',
         },
       ],
     },
@@ -447,11 +447,11 @@ SHOW ALL IN SHARE partner_orders;`,
       links: [
         {
           label: 'Share history (create a share)',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/create-share',
+          url: 'https://docs.databricks.com/aws/en/opensharing/create-share',
         },
         {
           label: 'History sharing performance (Databricks-to-Databricks)',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/share-data-databricks',
+          url: 'https://docs.databricks.com/aws/en/opensharing/share-data-databricks',
         },
       ],
     },
@@ -546,11 +546,11 @@ SELECT * FROM table_changes('partner_catalog.shared.orders', 3, 5);`,
       links: [
         {
           label: 'Read shared data (Databricks)',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/read-data-databricks',
+          url: 'https://docs.databricks.com/aws/en/opensharing/read-data-databricks',
         },
         {
           label: 'Read shared data (open clients)',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/read-data-open',
+          url: 'https://docs.databricks.com/aws/en/opensharing/read-data-open',
         },
       ],
     },
@@ -599,17 +599,17 @@ SELECT * FROM table_changes('partner_catalog.shared.orders', 3, 5);`,
       links: [
         {
           label: 'OIDC federation for recipients',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/create-recipient-oidc-fed',
+          url: 'https://docs.databricks.com/aws/en/opensharing/create-recipient-oidc-fed',
         },
         {
           label: 'Bearer-token recipients and lifetime',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/create-recipient-token',
+          url: 'https://docs.databricks.com/aws/en/opensharing/create-recipient-token',
         },
         {
           label: 'IP access lists for recipients',
-          url: 'https://docs.databricks.com/aws/en/delta-sharing/access-list',
+          url: 'https://docs.databricks.com/aws/en/opensharing/access-list',
         },
-        { label: 'Create a recipient', url: 'https://docs.databricks.com/aws/en/delta-sharing/create-recipient' },
+        { label: 'Create a recipient', url: 'https://docs.databricks.com/aws/en/opensharing/create-recipient' },
       ],
     },
     {
@@ -649,10 +649,10 @@ SELECT * FROM table_changes('partner_catalog.shared.orders', 3, 5);`,
       links: [
         { label: 'Clean Rooms', url: 'https://docs.databricks.com/aws/en/clean-rooms/' },
         { label: 'Marketplace', url: 'https://docs.databricks.com/aws/en/marketplace/' },
-        { label: 'Create and manage shares', url: 'https://docs.databricks.com/aws/en/delta-sharing/create-share' },
+        { label: 'Create and manage shares', url: 'https://docs.databricks.com/aws/en/opensharing/create-share' },
         {
           label: 'Publish data in Marketplace',
-          url: 'https://docs.databricks.com/aws/en/marketplace/get-started-provider',
+          url: 'https://docs.databricks.com/aws/en/marketplace/become-provider',
         },
       ],
     },
@@ -718,9 +718,9 @@ SELECT * FROM table_changes('partner_catalog.shared.orders', 3, 5);`,
         { label: 'Lakehouse Federation', url: 'https://docs.databricks.com/aws/en/query-federation/' },
         {
           label: 'Hive metastore and Glue federation',
-          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/hms-federation/',
+          url: 'https://docs.databricks.com/aws/en/query-federation/hms-federation-concepts',
         },
-        { label: 'Read open-shared data', url: 'https://docs.databricks.com/aws/en/delta-sharing/read-data-open' },
+        { label: 'Read open-shared data', url: 'https://docs.databricks.com/aws/en/opensharing/read-data-open' },
       ],
     },
     {
@@ -770,7 +770,7 @@ ORDER BY event_time DESC;`,
         },
       ],
       links: [
-        { label: 'Audit and monitor data sharing', url: 'https://docs.databricks.com/aws/en/delta-sharing/audit-logs' },
+        { label: 'Audit and monitor data sharing', url: 'https://docs.databricks.com/aws/en/opensharing/audit-logs' },
       ],
     },
   ],

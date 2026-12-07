@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
     question: 'When should I use For each instead of copying a task?',
     answer:
       'Use For each when the list changes between runs, such as regions, tenants, or files. It runs a nested task once per item, can run several iterations at the same time, and concurrency caps how many run at once. A failed iteration can be repaired on its own.',
-    links: [{ label: 'Run a parameterized task in a loop', url: 'https://docs.databricks.com/aws/en/jobs/for-each' }],
+    links: [{ label: 'Run a parameterized task in a loop', url: 'https://docs.databricks.com/aws/en/jobs/tasks/for-each' }],
   },
   {
     question: 'How do I pass a value from one task to the next?',

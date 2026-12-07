@@ -22,8 +22,8 @@ export const faqs: Faq[] = [
     answer:
       'Use a materialized view for heavy aggregates that dashboards read often. Add a metric view on top when several tools need one definition of a measure. Use a plain view only for cheap logic that must be live, since every query reruns it.',
     links: [
-      { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/materialized-views' },
-      { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+      { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/concepts/materialized-views' },
+      { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
     ],
   },
   {

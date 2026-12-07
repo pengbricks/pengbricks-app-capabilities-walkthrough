@@ -6,7 +6,7 @@ export const faqs: Faq[] = [
     answer:
       'Not if only Databricks writes. Keep the table Delta and turn on Iceberg reads so external Iceberg clients can query it. Choose managed Iceberg when Flink, open-source Spark, or another engine must write through the REST catalog, or when Iceberg is your platform standard.',
     links: [
-      { label: 'Read Delta tables with Iceberg clients', url: 'https://docs.databricks.com/aws/en/delta/uniform' },
+      { label: 'Read Delta tables with Iceberg clients', url: 'https://docs.databricks.com/aws/en/delta/iceberg-reads' },
     ],
   },
   {

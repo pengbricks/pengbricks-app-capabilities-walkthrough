@@ -2,7 +2,7 @@ import type { Faq } from './types.ts';
 
 const UNIFORM = {
   label: 'Read Delta tables with Iceberg clients',
-  url: 'https://docs.databricks.com/aws/en/delta/uniform',
+  url: 'https://docs.databricks.com/aws/en/delta/iceberg-reads',
 };
 const ICEBERG = {
   label: 'Access Databricks tables from Iceberg clients',
@@ -10,7 +10,7 @@ const ICEBERG = {
 };
 const MANAGED = { label: 'Unity Catalog managed tables', url: 'https://docs.databricks.com/aws/en/tables/managed' };
 const CLONE = { label: 'CLONE', url: 'https://docs.databricks.com/aws/en/sql/language-manual/delta-clone' };
-const DV = { label: 'Deletion vectors', url: 'https://docs.databricks.com/aws/en/delta/deletion-vectors' };
+const DV = { label: 'Deletion vectors', url: 'https://docs.databricks.com/aws/en/tables/features/deletion-vectors' };
 const LINEAGE = {
   label: 'Data lineage',
   url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage',

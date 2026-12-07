@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
       'No. Keep job notifications for paging, SQL alerts for business thresholds, and data quality monitoring for table health. ZeroOps reads those signals and adds a root cause and a tested fix proposal. Revisit this only after the preview is documented and your incident review shows detection is not the bottleneck.',
     links: [
       { label: 'Job notifications', url: 'https://docs.databricks.com/aws/en/jobs/notifications' },
-      { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-quality-monitoring/' },
+      { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring' },
     ],
   },
   {
@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
     question: 'Is it safe for the agent to test fixes against production data?',
     answer:
       'Databricks says the proposed fix runs against shallow clones of production data in an isolated sandbox with scoped permissions and network isolation, and that the agent can only access data your credentials allow. Per the Delta clone docs a shallow clone points at the source files, so check how row filters, column masks, and restricted tables behave before you include them.',
-    links: [{ label: 'Delta clone', url: 'https://docs.databricks.com/aws/en/delta/clone' }],
+    links: [{ label: 'Delta clone', url: 'https://docs.databricks.com/aws/en/tables/operations/clone' }],
   },
   {
     kind: 'decision',

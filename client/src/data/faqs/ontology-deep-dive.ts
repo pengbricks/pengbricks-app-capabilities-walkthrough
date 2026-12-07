@@ -26,7 +26,7 @@ export const faqs: Faq[] = [
     question: 'What is the difference between a semantic layer and an ontology?',
     answer:
       'A semantic layer turns a KPI such as revenue into SQL, so every tool returns the same number. An ontology states what a thing is and how it relates to other things, and with OWL a reasoner can infer new facts. Genie Ontology combines both ideas, with metric views for calculations and Pages and domains for meaning.',
-    links: [{ label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' }],
+    links: [{ label: 'Metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' }],
   },
   {
     question: 'Is Genie Ontology an RDF or OWL ontology?',

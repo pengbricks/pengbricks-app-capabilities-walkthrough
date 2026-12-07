@@ -95,7 +95,7 @@ export const walkthrough: Walkthrough = {
         { label: 'Job parameters', url: 'https://docs.databricks.com/aws/en/jobs/parameters' },
         {
           label: 'Run a parameterized job task in a loop (for_each)',
-          url: 'https://docs.databricks.com/aws/en/jobs/for-each',
+          url: 'https://docs.databricks.com/aws/en/jobs/tasks/for-each',
         },
       ],
     },
@@ -282,7 +282,7 @@ resources:
         { label: 'Deployment modes', url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/deployment-modes' },
         {
           label: 'Limit catalog access to specific workspaces',
-          url: 'https://docs.databricks.com/aws/en/catalogs/binding',
+          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/workspace-catalog-binding',
         },
       ],
     },

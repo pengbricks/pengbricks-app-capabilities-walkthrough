@@ -241,9 +241,9 @@ FROM STREAM stg_web_users;`,
       links: [
         {
           label: 'Use append flows to write to a streaming table',
-          url: 'https://docs.databricks.com/aws/en/ldp/flows',
+          url: 'https://docs.databricks.com/aws/en/ldp/concepts/flows',
         },
-        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/materialized-views' },
+        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/concepts/materialized-views' },
       ],
       points: [
         {
@@ -284,7 +284,7 @@ FROM STREAM stg_web_users;`,
         },
         {
           label: 'Use append flows to write to a streaming table',
-          url: 'https://docs.databricks.com/aws/en/ldp/flows',
+          url: 'https://docs.databricks.com/aws/en/ldp/concepts/flows',
         },
       ],
     },

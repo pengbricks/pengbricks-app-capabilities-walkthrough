@@ -9,7 +9,7 @@ export const faqs: Faq[] = [
       { label: 'Lakebridge transpile', url: 'https://databrickslabs.github.io/lakebridge/docs/transpile/' },
       {
         label: 'Convert SQL with the agentic code converter',
-        url: 'https://docs.databricks.com/aws/en/migration/agentic-code-converter',
+        url: 'https://docs.databricks.com/aws/en/migration/genie-migrate/convert',
       },
     ],
   },

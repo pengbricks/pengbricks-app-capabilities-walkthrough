@@ -27,4 +27,4 @@ Set by the Power Platform connection. The Databricks page does not say whether t
 
 ## Data
 
-Answers go to the Copilot Studio agent and to wherever you publish it. See the [Microsoft privacy statement](https://privacy.microsoft.com/en-us/privacystatement).
+Answers go to the Copilot Studio agent and to wherever you publish it. See the [Microsoft privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement).

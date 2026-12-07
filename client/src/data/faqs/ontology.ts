@@ -22,13 +22,13 @@ export const faqs: Faq[] = [
     question: 'Where should I define a term like revenue?',
     answer:
       'Put it in a metric view measure, with the filter that excludes cancelled orders. Dashboards, SQL users, and Genie then share one definition. Use comments and tags to describe raw columns, and keep agent instructions for rules that belong to one agent.',
-    links: [{ label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' }],
+    links: [{ label: 'Metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' }],
   },
   {
     question: 'How do I know Genie reads my terms correctly?',
     answer:
       'Use Genie benchmarks. Each one is a business question plus the SQL that returns the right answer. Include a question for each synonym and coded dimension, score before and after each change, and keep the change only when the score rises.',
-    links: [{ label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie/benchmarks' }],
+    links: [{ label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie-agents/monitor' }],
   },
   {
     question: 'Where are Genie One conversations and memories stored?',

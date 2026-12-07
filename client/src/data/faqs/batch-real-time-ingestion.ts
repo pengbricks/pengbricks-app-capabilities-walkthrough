@@ -6,7 +6,7 @@ export const faqs: Faq[] = [
     answer:
       'Start with triggered. It starts compute, processes what is new, and stops, so it costs the least. Its latency is the schedule interval plus startup time, so move to continuous or real-time mode only when a business latency target requires it.',
     links: [
-      { label: 'Triggered vs continuous pipeline mode', url: 'https://docs.databricks.com/aws/en/ldp/pipeline-mode' },
+      { label: 'Triggered vs continuous pipeline mode', url: 'https://docs.databricks.com/aws/en/ldp/concepts/pipeline-mode' },
     ],
   },
   {
@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
     question: 'Should I use a streaming table, a materialized view, or a batch job?',
     answer:
       'Use a streaming table for append-only ingestion and a materialized view for transformations over bounded tables. Write a scheduled batch job only when the logic cannot be expressed declaratively, such as custom MERGE steps, because then you own the incremental logic, state, and tests.',
-    links: [{ label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/materialized-views' }],
+    links: [{ label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/concepts/materialized-views' }],
   },
   {
     question: 'How do I backfill history into a streaming table?',

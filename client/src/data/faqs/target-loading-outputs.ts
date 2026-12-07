@@ -17,7 +17,7 @@ export const faqs: Faq[] = [
     question: 'How do I make MERGE faster on a large table?',
     answer:
       'Use liquid clustering on the merge key (CLUSTER BY AUTO if you are unsure), turn on deletion vectors, and leave maintenance to predictive optimization. Adding a predicate on the clustering or partition column to the ON clause, such as the last seven days, lets MERGE read only the files it needs.',
-    links: [{ label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/delta/clustering' }],
+    links: [{ label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/tables/clustering' }],
   },
   {
     question: 'Can I rerun a failed load safely?',

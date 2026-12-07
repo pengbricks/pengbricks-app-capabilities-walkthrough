@@ -381,8 +381,8 @@ export const walkthrough: Walkthrough = {
       ],
       links: [
         { label: 'Disaster recovery', url: 'https://docs.databricks.com/aws/en/admin/disaster-recovery' },
-        { label: 'Clone a table', url: 'https://docs.databricks.com/aws/en/delta/clone' },
-        { label: 'Work with table history', url: 'https://docs.databricks.com/aws/en/delta/history' },
+        { label: 'Clone a table', url: 'https://docs.databricks.com/aws/en/tables/operations/clone' },
+        { label: 'Work with table history', url: 'https://docs.databricks.com/aws/en/tables/history' },
         {
           label: 'Best practices for reliability',
           url: 'https://docs.databricks.com/aws/en/lakehouse-architecture/reliability/best-practices',

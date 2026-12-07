@@ -79,7 +79,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Set up serverless SQL warehouses',
-          url: 'https://docs.databricks.com/aws/en/compute/sql-warehouse/serverless',
+          url: 'https://docs.databricks.com/aws/en/admin/sql/serverless',
         },
         {
           label: 'Sizing, scaling, and queuing behavior',
@@ -346,10 +346,10 @@ export const walkthrough: Walkthrough = {
           url: 'https://docs.databricks.com/aws/en/security/network/serverless-network-security/',
         },
         { label: 'AI Functions', url: 'https://docs.databricks.com/aws/en/large-language-models/ai-functions' },
-        { label: 'Set up a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie/set-up' },
+        { label: 'Set up a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie-agents/set-up' },
         {
           label: 'Warehouses API: edit',
-          url: 'https://docs.databricks.com/api/workspace/warehouses/edit',
+          url: 'https://docs.databricks.com/api/warehouses/v1/edit-warehouse',
         },
         {
           label: 'September 2026 release notes',
@@ -419,7 +419,7 @@ export const walkthrough: Walkthrough = {
           url: 'https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-behavior',
         },
         { label: 'Create a SQL warehouse', url: 'https://docs.databricks.com/aws/en/compute/sql-warehouse/create' },
-        { label: 'Databricks SQL pricing', url: 'https://www.databricks.com/product/pricing/databricks-sql' },
+        { label: 'Databricks pricing', url: 'https://www.databricks.com/product/pricing/databricks-lakehouse' },
       ],
     },
     {

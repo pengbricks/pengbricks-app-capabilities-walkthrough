@@ -796,10 +796,10 @@ export const walkthrough: Walkthrough = {
         },
       ],
       links: [
-        { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+        { label: 'Unity Catalog metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
         {
           label: 'Semantic metadata in metric views',
-          url: 'https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata',
+          url: 'https://docs.databricks.com/aws/en/uc-semantics/agent-metadata',
         },
       ],
     },
