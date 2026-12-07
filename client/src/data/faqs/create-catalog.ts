@@ -38,7 +38,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Limit catalog access to specific workspaces',
-        url: 'https://docs.databricks.com/aws/en/catalogs/binding',
+        url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/workspace-catalog-binding',
       },
     ],
   },

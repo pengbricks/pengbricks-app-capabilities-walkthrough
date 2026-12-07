@@ -303,7 +303,7 @@ variables: { catalog: analytics, schema: prod_sales }`,
       links: [
         {
           label: 'What are catalogs?',
-          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/create-catalogs',
+          url: 'https://docs.databricks.com/aws/en/catalogs',
         },
         { label: 'Bundle variables', url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/variables' },
       ],
@@ -443,11 +443,11 @@ variables: { catalog: analytics, schema: prod_sales }`,
         },
         {
           label: 'External locations',
-          url: 'https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations',
+          url: 'https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage#external-locations',
         },
         {
           label: 'Storage credentials',
-          url: 'https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/storage-credentials',
+          url: 'https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage#storage-credentials',
         },
       ],
     },
@@ -752,7 +752,7 @@ variables: { catalog: analytics, schema: prod_sales }`,
           'Generate data in dev and test, and add a masked or shared sample in stage only when tests need real shapes. Do not copy prod tables down.',
       },
       links: [
-        { label: 'OpenSharing', url: 'https://docs.databricks.com/aws/en/delta-sharing/' },
+        { label: 'OpenSharing', url: 'https://docs.databricks.com/aws/en/opensharing' },
         { label: 'GitHub Actions with Databricks', url: 'https://docs.databricks.com/aws/en/dev-tools/ci-cd/github' },
         {
           label: 'Row filters and column masks',
@@ -844,7 +844,7 @@ GROUP BY 1 ORDER BY 2 DESC`,
       links: [
         {
           label: 'Create catalogs',
-          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/create-catalogs',
+          url: 'https://docs.databricks.com/aws/en/catalogs',
         },
         {
           label: 'Manage privileges',

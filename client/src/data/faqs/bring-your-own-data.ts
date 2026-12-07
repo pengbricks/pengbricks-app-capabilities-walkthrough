@@ -8,7 +8,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Work with files in Unity Catalog volumes',
-        url: 'https://docs.databricks.com/aws/en/ingestion/file-upload/',
+        url: 'https://docs.databricks.com/aws/en/volumes/volume-files',
       },
       { label: 'Lakeflow Designer', url: 'https://docs.databricks.com/aws/en/designer/' },
     ],

@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
     question: 'Where should feature quality checks run?',
     answer:
       'Gate the write with pipeline expectations or assertions in the job, so a bad table never reaches a training set. Add data quality monitoring to watch drift after the table is live. Monitoring reports after the data lands and does not block a bad write, so use it next to a gate.',
-    links: [{ label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-quality-monitoring/' }],
+    links: [{ label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring' }],
   },
   {
     question: 'How do I refresh a feature table without creating duplicates?',
@@ -38,7 +38,7 @@ export const faqs: Faq[] = [
     question: 'Can I reproduce a training set months later with Delta time travel?',
     answer:
       'Not reliably. VACUUM deletes files older than delta.deletedFileRetentionDuration (7 days by default), and the log is trimmed after delta.logRetentionDuration. For audited or long-lived models, write the training set to its own table or DEEP CLONE the feature table at the version you used.',
-    links: [{ label: 'Clone a table', url: 'https://docs.databricks.com/aws/en/delta/clone' }],
+    links: [{ label: 'Clone a table', url: 'https://docs.databricks.com/aws/en/tables/operations/clone' }],
   },
   {
     question: 'Is a shallow clone enough to preserve a feature table version?',

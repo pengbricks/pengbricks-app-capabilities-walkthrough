@@ -172,9 +172,9 @@ export const walkthrough: Walkthrough = {
           label: 'Real-time mode concepts',
           url: 'https://docs.databricks.com/aws/en/structured-streaming/real-time/concepts',
         },
-        { label: 'Triggered vs continuous pipeline mode', url: 'https://docs.databricks.com/aws/en/ldp/pipeline-mode' },
-        { label: 'Streaming tables', url: 'https://docs.databricks.com/aws/en/ldp/streaming-tables' },
-        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/materialized-views' },
+        { label: 'Triggered vs continuous pipeline mode', url: 'https://docs.databricks.com/aws/en/ldp/concepts/pipeline-mode' },
+        { label: 'Streaming tables', url: 'https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables' },
+        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/concepts/materialized-views' },
       ],
     },
     {

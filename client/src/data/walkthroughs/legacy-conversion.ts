@@ -319,7 +319,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Convert SQL with the agentic code converter',
-          url: 'https://docs.databricks.com/aws/en/migration/agentic-code-converter',
+          url: 'https://docs.databricks.com/aws/en/migration/genie-migrate/convert',
         },
         {
           label: 'Migrate your data warehouse to the lakehouse',

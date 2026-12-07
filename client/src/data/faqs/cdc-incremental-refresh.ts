@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
     question: 'What does the Delta change data feed source need?',
     answer:
       'The source needs the change data feed or row tracking enabled, and the feed covers only the history still retained. With row tracking on, Automatic change data feed works on serverless without delta.enableChangeDataFeed. Drop update_preimage rows before AUTO CDC.',
-    links: [{ label: 'Change data feed', url: 'https://docs.databricks.com/aws/en/delta/delta-change-data-feed' }],
+    links: [{ label: 'Change data feed', url: 'https://docs.databricks.com/aws/en/tables/features/change-data-feed' }],
   },
   {
     question: 'Why run these pipelines on serverless?',

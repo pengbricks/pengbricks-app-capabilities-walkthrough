@@ -30,7 +30,7 @@ export const faqs: Faq[] = [
       TYPES,
       CREATE,
       SETUP,
-      { label: 'Warehouses API: edit', url: 'https://docs.databricks.com/api/workspace/warehouses/edit' },
+      { label: 'Warehouses API: edit', url: 'https://docs.databricks.com/api/warehouses/v1/edit-warehouse' },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const faqs: Faq[] = [
         label: 'CREATE MATERIALIZED VIEW',
         url: 'https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view',
       },
-      { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/dbsql/materialized' },
+      { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/sql/mv-st/materialized' },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const faqs: Faq[] = [
       'Use a serverless warehouse for both. The AI Functions docs say these functions are not available on classic SQL warehouses. A Genie Agent requires a pro or serverless warehouse, and the Genie docs recommend serverless for best performance. Pro is the fallback when serverless is not an option, but check the AI Functions page for the function you plan to call.',
     links: [
       { label: 'AI Functions', url: 'https://docs.databricks.com/aws/en/large-language-models/ai-functions' },
-      { label: 'Set up a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie/set-up' },
+      { label: 'Set up a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie-agents/set-up' },
     ],
   },
   {

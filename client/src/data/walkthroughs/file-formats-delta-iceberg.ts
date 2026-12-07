@@ -89,7 +89,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Read Delta tables with Iceberg clients',
-          url: 'https://docs.databricks.com/aws/en/delta/uniform',
+          url: 'https://docs.databricks.com/aws/en/delta/iceberg-reads',
           note: 'Iceberg reads, formerly UniForm.',
         },
         {
@@ -333,7 +333,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Liquid clustering',
-          url: 'https://docs.databricks.com/aws/en/delta/clustering',
+          url: 'https://docs.databricks.com/aws/en/tables/clustering',
         },
         {
           label: 'Predictive optimization',
@@ -341,7 +341,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'VACUUM',
-          url: 'https://docs.databricks.com/aws/en/delta/vacuum',
+          url: 'https://docs.databricks.com/aws/en/tables/operations/vacuum',
         },
       ],
     },

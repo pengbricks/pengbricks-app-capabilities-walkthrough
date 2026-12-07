@@ -27,4 +27,4 @@ Keep an ontology small, correct, and stable: start from competency questions, re
 - [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf)
 - [ROBOT](https://robot.obolibrary.org/)
 - [Defining n-ary relations](https://www.w3.org/TR/swbp-n-aryRelations/)
-- [Test and monitor a Genie Agent](https://docs.databricks.com/aws/en/genie/benchmarks)
+- [Test and monitor a Genie Agent](https://docs.databricks.com/aws/en/genie-agents/monitor)

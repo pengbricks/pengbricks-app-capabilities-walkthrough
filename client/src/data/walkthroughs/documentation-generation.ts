@@ -81,7 +81,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Apply tags to Unity Catalog securable objects',
-          url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags',
+          url: 'https://docs.databricks.com/aws/en/database-objects/tags',
         },
         {
           label: 'Flag data as certified or deprecated',
@@ -359,8 +359,8 @@ ALTER TABLE main.sales.orders ALTER COLUMN order_total SET TAGS ('comment_source
         ],
       },
       links: [
-        { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-quality-monitoring/' },
-        { label: 'Data profiling', url: 'https://docs.databricks.com/aws/en/lakehouse-monitoring/' },
+        { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring' },
+        { label: 'Data profiling', url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling' },
         { label: 'Lineage system tables', url: 'https://docs.databricks.com/aws/en/admin/system-tables/lineage' },
       ],
     },

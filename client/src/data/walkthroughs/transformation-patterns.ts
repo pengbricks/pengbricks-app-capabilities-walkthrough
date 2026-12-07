@@ -93,8 +93,8 @@ export const walkthrough: Walkthrough = {
           url: 'https://docs.databricks.com/aws/en/ldp/',
           note: 'Dataset types, pipeline modes, and the editor.',
         },
-        { label: 'Streaming tables', url: 'https://docs.databricks.com/aws/en/ldp/streaming-tables' },
-        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/materialized-views' },
+        { label: 'Streaming tables', url: 'https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables' },
+        { label: 'Materialized views', url: 'https://docs.databricks.com/aws/en/ldp/concepts/materialized-views' },
         { label: 'AUTO CDC', url: 'https://docs.databricks.com/aws/en/ldp/cdc' },
       ],
     },
@@ -130,7 +130,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Incremental refresh for materialized views',
-          url: 'https://docs.databricks.com/aws/en/optimizations/incremental-refresh',
+          url: 'https://docs.databricks.com/aws/en/ldp/incremental-refresh',
           note: 'Which SQL supports incremental refresh and what to enable on source tables.',
         },
       ],
@@ -420,7 +420,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Liquid clustering',
-          url: 'https://docs.databricks.com/aws/en/delta/clustering',
+          url: 'https://docs.databricks.com/aws/en/tables/clustering',
           note: 'Choosing clustering keys and automatic liquid clustering.',
         },
         {

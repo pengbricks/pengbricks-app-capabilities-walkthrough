@@ -224,7 +224,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Read Delta tables with Iceberg clients',
-          url: 'https://docs.databricks.com/aws/en/delta/uniform',
+          url: 'https://docs.databricks.com/aws/en/delta/iceberg-reads',
           note: 'Iceberg reads: requirements, REORG, and limitations.',
         },
         {

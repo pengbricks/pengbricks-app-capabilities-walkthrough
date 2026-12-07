@@ -8,7 +8,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Databricks-to-Databricks protocol',
-        url: 'https://docs.databricks.com/aws/en/delta-sharing/share-data-databricks',
+        url: 'https://docs.databricks.com/aws/en/opensharing/share-data-databricks',
       },
     ],
   },
@@ -16,7 +16,7 @@ export const faqs: Faq[] = [
     question: 'Can I share a table that has row filters or column masks?',
     answer:
       'No. The provider skips tables with row filters or column masks. Create a view that selects only the rows and columns the recipient should see, and add the view to the share instead of the base table. Sharing ABAC-secured tables is in preview, and the policy does not govern what the recipient reads.',
-    links: [{ label: 'Create shares', url: 'https://docs.databricks.com/aws/en/delta-sharing/create-share' }],
+    links: [{ label: 'Create shares', url: 'https://docs.databricks.com/aws/en/opensharing/create-share' }],
   },
   {
     question: 'How do I secure access for a recipient outside Databricks?',
@@ -25,7 +25,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'OIDC federation for recipients',
-        url: 'https://docs.databricks.com/aws/en/delta-sharing/create-recipient-oidc-fed',
+        url: 'https://docs.databricks.com/aws/en/opensharing/create-recipient-oidc-fed',
       },
     ],
   },
@@ -53,7 +53,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'History sharing performance',
-        url: 'https://docs.databricks.com/aws/en/delta-sharing/share-data-databricks',
+        url: 'https://docs.databricks.com/aws/en/opensharing/share-data-databricks',
       },
     ],
   },
@@ -62,7 +62,7 @@ export const faqs: Faq[] = [
     question: 'What does sharing history expose to a recipient?',
     answer:
       'The recipient can query earlier table versions, including rows you later updated or deleted. If a table once held data you corrected or removed, share it WITHOUT HISTORY, or share a view. To change history on a table already in a share, run ALTER SHARE with ADD TABLE and the WITH HISTORY or WITHOUT HISTORY option you want.',
-    links: [{ label: 'Create shares', url: 'https://docs.databricks.com/aws/en/delta-sharing/create-share' }],
+    links: [{ label: 'Create shares', url: 'https://docs.databricks.com/aws/en/opensharing/create-share' }],
   },
   {
     kind: 'decision',
@@ -79,7 +79,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Read shared data',
-        url: 'https://docs.databricks.com/aws/en/delta-sharing/read-data-databricks',
+        url: 'https://docs.databricks.com/aws/en/opensharing/read-data-databricks',
       },
     ],
   },

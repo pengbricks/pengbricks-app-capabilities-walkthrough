@@ -68,7 +68,7 @@ export const faqs: Faq[] = [
     links: [
       { label: 'OpenAI privacy policy', url: 'https://openai.com/policies/privacy-policy/' },
       { label: 'Google privacy policy', url: 'https://policies.google.com/privacy' },
-      { label: 'Microsoft privacy statement', url: 'https://privacy.microsoft.com/en-us/privacystatement' },
+      { label: 'Microsoft privacy statement', url: 'https://www.microsoft.com/en-us/privacy/privacystatement' },
     ],
   },
   {

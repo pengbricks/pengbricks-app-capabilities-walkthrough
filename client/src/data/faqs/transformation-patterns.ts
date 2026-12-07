@@ -5,7 +5,7 @@ export const faqs: Faq[] = [
     question: 'Which dataset type should I use for ingest, silver, and gold?',
     answer:
       'Use streaming tables for ingest, AUTO CDC for change feeds, and materialized views for the silver and gold data people query. Use a view only for intermediate logic. A view stores nothing and reruns every time a downstream dataset reads it, so keep it for light steps.',
-    links: [{ label: 'Streaming tables', url: 'https://docs.databricks.com/aws/en/ldp/streaming-tables' }],
+    links: [{ label: 'Streaming tables', url: 'https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables' }],
   },
   {
     question: 'Will a materialized view always refresh incrementally?',
@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Incremental refresh for materialized views',
-        url: 'https://docs.databricks.com/aws/en/optimizations/incremental-refresh',
+        url: 'https://docs.databricks.com/aws/en/ldp/incremental-refresh',
       },
     ],
   },
@@ -44,6 +44,6 @@ export const faqs: Faq[] = [
     question: 'Should I partition my tables or use liquid clustering?',
     answer:
       'Prefer liquid clustering, since partitioning is hard to change later. Add CLUSTER BY AUTO to a pipeline table and Databricks chooses keys from how the table is queried, or name the columns with CLUSTER BY. Predictive optimization then handles maintenance on Unity Catalog managed tables.',
-    links: [{ label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/delta/clustering' }],
+    links: [{ label: 'Liquid clustering', url: 'https://docs.databricks.com/aws/en/tables/clustering' }],
   },
 ];

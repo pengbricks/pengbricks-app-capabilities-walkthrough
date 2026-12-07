@@ -5,7 +5,7 @@ export const faqs: Faq[] = [
     question: 'Should a published dashboard use shared or individual data permissions?',
     answer:
       'Publish with shared data permissions, using a service principal credential, for broad non-sensitive audiences. Use individual data permissions when readers differ in what they may see. Shared runs as the publisher and fills a shared cache, so every viewer sees the same data. Individual runs as each viewer, so row filters and column masks apply per person.',
-    links: [{ label: 'Share dashboards', url: 'https://docs.databricks.com/aws/en/dashboards/share/' }],
+    links: [{ label: 'Share dashboards', url: 'https://docs.databricks.com/aws/en/dashboards/share/share' }],
   },
   {
     question: 'Can I send a dashboard to people outside the workspace?',
@@ -30,7 +30,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Work with files in Unity Catalog volumes',
-        url: 'https://docs.databricks.com/aws/en/ingestion/file-upload/',
+        url: 'https://docs.databricks.com/aws/en/volumes/volume-files',
       },
     ],
   },

@@ -315,7 +315,7 @@ export const walkthrough: Walkthrough = {
       },
       links: [
         { label: 'Pages', url: 'https://docs.databricks.com/aws/en/uc-semantics/pages' },
-        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
       ],
     },
     {
@@ -527,7 +527,7 @@ export const walkthrough: Walkthrough = {
           label: 'Create and manage governed tags',
           url: 'https://docs.databricks.com/aws/en/admin/governed-tags/manage-governed-tags',
         },
-        { label: 'Tag policies', url: 'https://docs.databricks.com/aws/en/admin/tag-policies' },
+        { label: 'Tag policies', url: 'https://docs.databricks.com/aws/en/admin/governed-tags' },
         {
           label: 'April 2026 release notes',
           url: 'https://docs.databricks.com/aws/en/release-notes/product/2026/april',
@@ -611,7 +611,7 @@ export const walkthrough: Walkthrough = {
       },
       links: [
         { label: 'Pages', url: 'https://docs.databricks.com/aws/en/uc-semantics/pages' },
-        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
       ],
     },
     {

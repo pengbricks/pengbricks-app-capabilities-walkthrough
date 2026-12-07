@@ -978,11 +978,11 @@ measures:
         },
       ],
       links: [
-        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
-        { label: 'YAML syntax', url: 'https://docs.databricks.com/aws/en/metric-views/data-modeling/syntax' },
+        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
+        { label: 'YAML syntax', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views/yaml-reference' },
         {
           label: 'Agent metadata in metric views',
-          url: 'https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata',
+          url: 'https://docs.databricks.com/aws/en/uc-semantics/agent-metadata',
         },
       ],
     },
@@ -1050,7 +1050,7 @@ Instructions you must follow when providing summaries
           label: 'Curate an effective Genie Agent',
           url: 'https://docs.databricks.com/aws/en/genie-agents/best-practices',
         },
-        { label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie/benchmarks' },
+        { label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie-agents/monitor' },
       ],
     },
     {

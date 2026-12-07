@@ -33,7 +33,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Agent metadata in metric views',
-        url: 'https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata',
+        url: 'https://docs.databricks.com/aws/en/uc-semantics/agent-metadata',
       },
     ],
   },

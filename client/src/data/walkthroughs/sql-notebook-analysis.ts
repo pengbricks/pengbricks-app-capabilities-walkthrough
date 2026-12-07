@@ -282,7 +282,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Liquid clustering',
-          url: 'https://docs.databricks.com/aws/en/delta/clustering',
+          url: 'https://docs.databricks.com/aws/en/tables/clustering',
         },
       ],
     },

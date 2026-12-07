@@ -269,7 +269,7 @@ SELECT ?employee ?project WHERE {
         { label: 'Linked Open Vocabularies', url: 'https://lov.linkeddata.es/' },
         { label: 'BioPortal', url: 'https://bioportal.bioontology.org/' },
         { label: 'OBO Foundry', url: 'https://obofoundry.org/' },
-        { label: 'Basic Formal Ontology', url: 'https://basic-formal-ontology.org/' },
+        { label: 'Basic Formal Ontology', url: 'https://bfo-ontology.github.io/' },
         { label: 'gist', url: 'https://github.com/semanticarts/gist' },
       ],
     },
@@ -585,10 +585,10 @@ ex:ClassMetadataShape a sh:NodeShape ;
       },
       links: [
         { label: 'Genie Ontology', url: 'https://docs.databricks.com/aws/en/genie/genie-ontology' },
-        { label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie/benchmarks' },
+        { label: 'Test and monitor a Genie Agent', url: 'https://docs.databricks.com/aws/en/genie-agents/monitor' },
         { label: 'Domains and subdomains', url: 'https://docs.databricks.com/aws/en/uc-semantics/domains' },
         { label: 'Pages', url: 'https://docs.databricks.com/aws/en/uc-semantics/pages' },
-        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/metric-views/' },
+        { label: 'Metric views', url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views' },
         {
           label: 'Certify or deprecate data',
           url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data',

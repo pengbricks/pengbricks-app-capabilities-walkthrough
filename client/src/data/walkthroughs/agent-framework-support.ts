@@ -214,9 +214,9 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Databricks-provided MCP servers',
-          url: 'https://docs.databricks.com/aws/en/agents/mcp-tools/managed-mcp',
+          url: 'https://docs.databricks.com/aws/en/agents/mcp-tools/built-in-mcp-services',
         },
-        { label: 'External MCP servers', url: 'https://docs.databricks.com/aws/en/agents/mcp-tools/external-mcp' },
+        { label: 'External MCP servers', url: 'https://docs.databricks.com/aws/en/ai-gateway/register-mcp-service' },
       ],
     },
     {
@@ -664,7 +664,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'MLflow tracing',
-          url: 'https://docs.databricks.com/aws/en/mlflow3/genai/tracing',
+          url: 'https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview',
         },
         {
           label: 'Evaluate and monitor GenAI apps',

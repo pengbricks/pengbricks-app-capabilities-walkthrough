@@ -226,7 +226,7 @@ export const walkthrough: Walkthrough = {
       },
       links: [
         { label: 'AUTO CDC in pipelines', url: 'https://docs.databricks.com/aws/en/ldp/cdc' },
-        { label: 'Change data feed', url: 'https://docs.databricks.com/aws/en/delta/delta-change-data-feed' },
+        { label: 'Change data feed', url: 'https://docs.databricks.com/aws/en/tables/features/change-data-feed' },
         { label: 'Auto Loader', url: 'https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/' },
       ],
     },

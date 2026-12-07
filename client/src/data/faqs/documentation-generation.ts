@@ -41,7 +41,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Apply tags to Unity Catalog securable objects',
-        url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags',
+        url: 'https://docs.databricks.com/aws/en/database-objects/tags',
       },
     ],
   },

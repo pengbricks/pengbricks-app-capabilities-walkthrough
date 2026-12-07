@@ -335,7 +335,7 @@ databricks auth profiles`,
         { label: 'Bundle resources', url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/resources' },
         {
           label: 'Bundles in the workspace',
-          url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/workspace-bundles',
+          url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/workspace',
         },
       ],
     },

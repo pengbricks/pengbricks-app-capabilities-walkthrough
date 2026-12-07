@@ -343,13 +343,13 @@ export const walkthrough: Walkthrough = {
       links: [
         { label: 'Job notifications', url: 'https://docs.databricks.com/aws/en/jobs/notifications' },
         { label: 'SQL alerts', url: 'https://docs.databricks.com/aws/en/sql/user/alerts' },
-        { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-quality-monitoring/' },
+        { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring' },
         { label: 'Databricks Asset Bundles', url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/' },
         {
           label: 'Unity Catalog data lineage',
           url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage',
         },
-        { label: 'Delta clone (shallow and deep)', url: 'https://docs.databricks.com/aws/en/delta/clone' },
+        { label: 'Delta clone (shallow and deep)', url: 'https://docs.databricks.com/aws/en/tables/operations/clone' },
       ],
     },
     {

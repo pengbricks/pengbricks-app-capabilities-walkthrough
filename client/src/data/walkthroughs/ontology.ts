@@ -279,7 +279,7 @@ export const walkthrough: Walkthrough = {
             domain: 'neutral',
             icon: 'saas',
             detail:
-              'External knowledge sources (Beta) pull measures and relationships through a Unity Catalog connection and turn them into snippets that every user in the account can see.',
+              'External knowledge sources pull measures and relationships through a Unity Catalog connection and turn them into snippets that every user in the account can see.',
           },
           {
             id: 'learned',
@@ -598,12 +598,12 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Metric views',
-          url: 'https://docs.databricks.com/aws/en/metric-views/',
+          url: 'https://docs.databricks.com/aws/en/uc-semantics/metric-views',
         },
         { label: 'Pages', url: 'https://docs.databricks.com/aws/en/uc-semantics/pages' },
         {
           label: 'Agent metadata in metric views',
-          url: 'https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata',
+          url: 'https://docs.databricks.com/aws/en/uc-semantics/agent-metadata',
           note: 'Display names, formats, and synonyms.',
         },
         {
@@ -655,7 +655,7 @@ export const walkthrough: Walkthrough = {
         },
         {
           label: 'Tag policies',
-          url: 'https://docs.databricks.com/aws/en/admin/tag-policies',
+          url: 'https://docs.databricks.com/aws/en/admin/governed-tags',
         },
         {
           label: 'AI-generated comments',
@@ -697,7 +697,7 @@ export const walkthrough: Walkthrough = {
       links: [
         {
           label: 'Test and monitor a Genie Agent',
-          url: 'https://docs.databricks.com/aws/en/genie/benchmarks',
+          url: 'https://docs.databricks.com/aws/en/genie-agents/monitor',
           note: 'Benchmarks and response feedback.',
         },
       ],

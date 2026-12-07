@@ -239,7 +239,7 @@ fe.create_table(
           label: 'Manage data quality with pipeline expectations',
           url: 'https://docs.databricks.com/aws/en/ldp/expectations',
         },
-        { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-quality-monitoring/' },
+        { label: 'Data quality monitoring', url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring' },
       ],
     },
     {
@@ -342,7 +342,7 @@ fe.log_model(
           'Use time travel for short-lived experiments. For any model that is audited or stays in production, write the training set to its own table, or DEEP CLONE the feature table, and log the reference with the model.',
       },
       links: [
-        { label: 'Clone a table', url: 'https://docs.databricks.com/aws/en/delta/clone' },
+        { label: 'Clone a table', url: 'https://docs.databricks.com/aws/en/tables/operations/clone' },
         {
           label: 'Feature tables in Unity Catalog',
           url: 'https://docs.databricks.com/aws/en/machine-learning/feature-store/uc/feature-tables-uc',
@@ -351,7 +351,7 @@ fe.log_model(
           label: 'Point-in-time feature joins',
           url: 'https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series',
         },
-        { label: 'Delta table history and time travel', url: 'https://docs.databricks.com/aws/en/delta/history' },
+        { label: 'Delta table history and time travel', url: 'https://docs.databricks.com/aws/en/tables/history' },
       ],
     },
   ],

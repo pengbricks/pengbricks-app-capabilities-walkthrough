@@ -6,7 +6,7 @@ export const faqs: Faq[] = [
     answer:
       'Use append flows for streaming or growing sources, because each source gets its own flow and checkpoint. Use a materialized view with UNION ALL for small batch sources. Keep a plain view for tiny, always-live combinations only, since every read recomputes it and downstream expectations do not run on a view.',
     links: [
-      { label: 'Use append flows to write to a streaming table', url: 'https://docs.databricks.com/aws/en/ldp/flows' },
+      { label: 'Use append flows to write to a streaming table', url: 'https://docs.databricks.com/aws/en/ldp/concepts/flows' },
     ],
   },
   {

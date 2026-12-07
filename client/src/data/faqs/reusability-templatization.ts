@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Run a parameterized job task in a loop (for_each)',
-        url: 'https://docs.databricks.com/aws/en/jobs/for-each',
+        url: 'https://docs.databricks.com/aws/en/jobs/tasks/for-each',
       },
     ],
   },
@@ -25,7 +25,7 @@ export const faqs: Faq[] = [
     links: [
       {
         label: 'Limit catalog access to specific workspaces',
-        url: 'https://docs.databricks.com/aws/en/catalogs/binding',
+        url: 'https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/workspace-catalog-binding',
       },
     ],
   },

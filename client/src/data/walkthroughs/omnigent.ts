@@ -773,8 +773,8 @@ policies:
         { label: 'Databricks Apps', url: 'https://docs.databricks.com/aws/en/dev-tools/databricks-apps/' },
         { label: 'Declarative Automation Bundles', url: 'https://docs.databricks.com/aws/en/dev-tools/bundles/' },
         { label: 'Unity Gateway', url: 'https://docs.databricks.com/aws/en/unity-gateway/' },
-        { label: 'MLflow Tracing', url: 'https://docs.databricks.com/aws/en/mlflow3/genai/tracing/' },
-        { label: 'Lakebase', url: 'https://docs.databricks.com/aws/en/oltp/' },
+        { label: 'MLflow Tracing', url: 'https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview' },
+        { label: 'Lakebase', url: 'https://docs.databricks.com/aws/en/oltp/projects' },
       ],
     },
     {

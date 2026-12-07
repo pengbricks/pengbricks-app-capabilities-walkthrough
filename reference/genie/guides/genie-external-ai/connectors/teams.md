@@ -24,4 +24,4 @@ Per user. Each person signs in with their own Databricks account, and the answer
 
 ## Data
 
-Questions and history are processed in the workspace region. Requests route through a central service in East US 2 that, per the docs, does not persist or log request or answer content. See the [Microsoft privacy statement](https://privacy.microsoft.com/en-us/privacystatement) for Teams.
+Questions and history are processed in the workspace region. Requests route through a central service in East US 2 that, per the docs, does not persist or log request or answer content. See the [Microsoft privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement) for Teams.
