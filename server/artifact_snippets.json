@@ -3882,6 +3882,8 @@
       }
     }
   ],
+  "ontology-deep-dive": [],
+  "ontology-design": [],
   "operational-support": [
     {
       "path": "reference/platform-ops/src/support_lib.py",

@@ -399,13 +399,43 @@ export const guides: readonly Guide[] = [
     category: 'AI Guides',
     difficulty: 2,
     summary:
-      'Learn what ontologies, RDF, and OWL are, then combine modeled and learned knowledge, put each kind of meaning in the right governed object, and test how Genie uses the result.',
+      'Combine modeled and learned knowledge, put each kind of meaning in the right governed object, and test how Genie uses the result.',
     acceptanceCriteria:
       'A business-aligned domain tree has accountable curators, critical concepts have published Pages linked to metric views and trusted assets, and benchmarks show how well Genie interprets representative questions.',
     evidence: [
       'Published domain and subdomain tree with delegated curator groups',
       'Certified Page linked to a metric view, source assets, and a focused Genie Agent',
       'Benchmark scores and cited sources before and after ontology changes',
+    ],
+  },
+  {
+    slug: 'ontology-deep-dive',
+    title: 'Ontologies deep dive: RDF, OWL, and the wider landscape',
+    category: 'AI Guides',
+    difficulty: 2,
+    summary:
+      'Learn what ontologies, RDF, OWL, and SHACL are, how OWL reasoning behaves, and how triple stores, property graphs, semantic layers, and Genie Ontology compare.',
+    acceptanceCriteria:
+      'The team can explain ontology, RDF, RDFS, OWL, and SHACL, knows why OWL does not flag missing data, can place a product in the right landscape category, and has chosen an approach on Databricks for each named requirement.',
+    evidence: [
+      'An example model written as RDF triples with OWL rules',
+      'A SHACL shape for each check the data must pass',
+      'A decision record that maps each requirement to Genie Ontology, Delta tables, GraphFrames, or an external graph store',
+    ],
+  },
+  {
+    slug: 'ontology-design',
+    title: 'Ontology design best practices',
+    category: 'AI Guides',
+    difficulty: 3,
+    summary:
+      'Design an ontology from competency questions, reuse published vocabularies, name and define every term, model with proven patterns, and test and version it like code.',
+    acceptanceCriteria:
+      'An ontology has a written scope and competency questions with expected answers, reuses published terms where they exist, gives every term a label and definition under permanent IRIs, and passes a reasoner, SHACL shapes, and competency queries in CI before each versioned release.',
+    evidence: [
+      'Scope statement and competency questions with expected answers',
+      'Modules with labels, definitions, and synonyms on every class and property',
+      'A CI run with the reasoner, SHACL report, and competency query results for a versioned release',
     ],
   },
   {

@@ -108,6 +108,8 @@ export const learningPath: readonly LearningStage[] = [
       'domains-subdomains',
       'pages',
       'ontology',
+      'ontology-deep-dive',
+      'ontology-design',
       'user-experience',
     ],
   },
